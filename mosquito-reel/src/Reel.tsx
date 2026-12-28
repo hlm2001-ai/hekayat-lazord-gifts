@@ -26,7 +26,7 @@ const startOf = (id: string) => clips.find((c) => c.id === id)!.from;
 const COLORS: Record<string, string> = {wife: '#FFFFFF', husband: '#FFFFFF', mosquito: '#FF6B5E'};
 
 const text: React.CSSProperties = {
-  fontFamily: 'Naskh, serif',
+  fontFamily: 'Amiri, serif',
   fontWeight: 400,
   direction: 'rtl',
   textAlign: 'center',
@@ -40,7 +40,7 @@ const Subtitle: React.FC<{line: Line}> = ({line}) => {
     // Bottom 420px stays clear of Instagram's own buttons and caption.
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', padding: '0 90px 420px'}}>
       <div style={{...text, color: COLORS[line.who], opacity}}>
-        <div style={{fontSize: 80, lineHeight: 1.45}}>{line.ar}</div>
+        <div style={{fontSize: 84, lineHeight: 1.4}}>{line.ar}</div>
         <div style={{fontFamily: 'Montserrat, sans-serif', fontSize: 44, lineHeight: 1.3, direction: 'ltr'}}>{line.en}</div>
       </div>
     </AbsoluteFill>

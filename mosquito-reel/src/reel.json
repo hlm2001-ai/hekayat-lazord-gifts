@@ -20,7 +20,7 @@
     {
      "who": "wife",
      "ja": "やっぱり冬の夜は最高ね。",
-     "ar": "يا زين جو الشتا.",
+     "ar": "يا زين جو الشتا",
      "start": 0.05,
      "end": 2.6,
      "en": "Winter nights really are the best."
@@ -28,7 +28,7 @@
     {
      "who": "husband",
      "ja": "ああ、これぞ幸せだ。",
-     "ar": "هيه والله، كذا العيشة.",
+     "ar": "هيه والله، كذا العيشة",
      "start": 3.0,
      "end": 5.6,
      "en": "Ah… this is the life."
@@ -68,7 +68,7 @@
     {
      "who": "mosquito",
      "ja": "待たせたな。俺の季節が来たぞ。",
-     "ar": "اشتقتوا لي؟ تو بدا موسمي.",
+     "ar": "اشتقتوا لي؟ تو بدا موسمي",
      "start": 0.8,
      "end": 3.8,
      "en": "Miss me? My season has begun."

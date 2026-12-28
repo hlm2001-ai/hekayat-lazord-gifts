@@ -1,8 +1,8 @@
 import {continueRender, delayRender, staticFile} from 'remotion';
 
 const FACES = [
-  ['Naskh', 'noto-naskh-arabic-arabic-400-normal', 'U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF'],
-  ['Naskh', 'noto-naskh-arabic-latin-400-normal', 'U+0000-00FF'],
+  ['Amiri', 'amiri-arabic-400-normal', 'U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF'],
+  ['Amiri', 'amiri-latin-400-normal', 'U+0000-00FF'],
   ['Montserrat', 'montserrat-latin-400-normal', 'U+0000-00FF, U+2010-2026'],
 ];
 
