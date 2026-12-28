@@ -58,8 +58,8 @@ const MissingClip: React.FC<{clip: Clip}> = ({clip}) => (
 
 // Quiet bed; cut from the shoe strike to her line, and again when the door slams.
 const musicVolume = (frame: number) => {
-  const strike = startOf('5') + f(1.5);
-  const silent = (frame >= strike && frame < startOf('6a')) || frame >= startOf('6b') + f(2);
+  const strike = startOf('5') + f(1.15);
+  const silent = (frame >= strike && frame < startOf('6a')) || frame >= startOf('6b') + f(2.2);
   return silent ? 0 : 0.14;
 };
 
