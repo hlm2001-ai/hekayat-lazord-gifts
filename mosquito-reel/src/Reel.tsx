@@ -65,8 +65,7 @@ const musicVolume = (frame: number) => {
   return silent ? 0 : 0.14;
 };
 
-// Instagram handle under the logo; empty shows the logo alone.
-const HANDLE = '';
+const HANDLE = '@thehlmverse';
 
 const Bug: React.FC<{i: number}> = ({i}) => {
   const frame = useCurrentFrame();
@@ -107,16 +106,11 @@ const Outro: React.FC = () => {
       ))}
       <AbsoluteFill style={{alignItems: 'center', paddingTop: 640, opacity: show, translate: `0 ${(1 - show) * 18}px`, filter: 'drop-shadow(0 3px 14px rgba(20,4,10,0.75))'}}>
         <Img src={staticFile('logo.svg')} style={{width: 640}} />
-        {HANDLE ? (
-          <div dir="ltr" style={{fontFamily: 'Montserrat, sans-serif', fontSize: 46, color: '#fff', marginTop: 26, letterSpacing: 1}}>{HANDLE}</div>
-        ) : null}
+        <div dir="ltr" style={{fontFamily: 'Montserrat, sans-serif', fontSize: 46, color: '#fff', marginTop: 26, letterSpacing: 1}}>{HANDLE}</div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
 };
-
-// Music returns softly with the logo, then fades out.
-const outroVolume = (frame: number) => interpolate(frame, [15, 40, OUTRO - 25, OUTRO], [0, 0.4, 0.4, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
 export const Reel: React.FC = () => (
   <AbsoluteFill style={{background: 'black'}}>
@@ -144,7 +138,7 @@ export const Reel: React.FC = () => (
     {exists('audio/music.mp3') ? <Audio src={staticFile('audio/music.mp3')} volume={musicVolume} loop /> : null}
     <Sequence name="Logo" from={TOTAL_FRAMES - OUTRO}>
       <Outro />
-      <Audio src={staticFile('audio/music.mp3')} volume={outroVolume} />
+      <Audio src={staticFile('audio/swarm.mp3')} />
     </Sequence>
   </AbsoluteFill>
 );
