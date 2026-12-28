@@ -116,7 +116,7 @@ const Outro: React.FC = () => {
 };
 
 // Music returns softly with the logo, then fades out.
-const outroVolume = (frame: number) => interpolate(frame, [15, 40, OUTRO - 25, OUTRO], [0, 0.16, 0.16, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+const outroVolume = (frame: number) => interpolate(frame, [15, 40, OUTRO - 25, OUTRO], [0, 0.4, 0.4, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
 export const Reel: React.FC = () => (
   <AbsoluteFill style={{background: 'black'}}>
