@@ -22,14 +22,16 @@
      "ja": "やっぱり冬の夜は最高ね。",
      "ar": "يا زين جو الشتا.",
      "start": 0.05,
-     "end": 2.6
+     "end": 2.6,
+     "en": "Winter nights really are the best."
     },
     {
      "who": "husband",
      "ja": "ああ、これぞ幸せだ。",
      "ar": "هيه والله، كذا العيشة.",
      "start": 3.0,
-     "end": 5.6
+     "end": 5.6,
+     "en": "Ah… this is the life."
     }
    ],
    "trimStart": 0
@@ -68,7 +70,8 @@
      "ja": "待たせたな。俺の季節が来たぞ。",
      "ar": "اشتقتوا لي؟ تو بدا موسمي.",
      "start": 0.8,
-     "end": 3.8
+     "end": 3.8,
+     "en": "Miss me? My season has begun."
     }
    ],
    "trimStart": 0
@@ -89,14 +92,16 @@
      "ja": "俺に任せろ！",
      "ar": "خليها عليّ!",
      "start": 0.9,
-     "end": 2.3
+     "end": 2.3,
+     "en": "Leave it to me!"
     },
     {
      "who": "wife",
      "ja": "大丈夫なの？",
      "ar": "متأكد؟",
      "start": 3.1,
-     "end": 4.6
+     "end": 4.6,
+     "en": "Are you sure?"
     }
    ],
    "trimStart": 0
@@ -132,7 +137,8 @@
      "ja": "遅すぎる！",
      "ar": "هيه هيه، حاول مرة ثانية!",
      "start": 1.0,
-     "end": 3.4
+     "end": 3.4,
+     "en": "Too slow! Try again!"
     }
    ],
    "trimStart": 0
@@ -154,7 +160,8 @@
      "ja": "もう終わったけど？",
      "ar": "مخلص؟",
      "start": 4.0,
-     "end": 5.7
+     "end": 5.7,
+     "en": "All done?"
     }
    ],
    "trimStart": 0
@@ -175,7 +182,8 @@
      "ja": "誰が俺の弟をやった？",
      "ar": "من قتل أخوي؟",
      "start": 1.2,
-     "end": 3.8
+     "end": 3.8,
+     "en": "Who killed my brother?"
     }
    ],
    "trimStart": 0
