@@ -31,6 +31,7 @@ const text: React.CSSProperties = {
   fontWeight: 400,
   direction: 'rtl',
   textAlign: 'center',
+  textWrap: 'balance',
   textShadow: '0 0 4px rgba(20,4,10,1), 0 2px 8px rgba(20,4,10,0.95), 0 0 24px rgba(20,4,10,0.85)',
 };
 
