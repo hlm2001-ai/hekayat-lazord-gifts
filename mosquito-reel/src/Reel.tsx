@@ -1,6 +1,6 @@
 import {getStaticFiles} from '@remotion/studio';
 import {loadFont} from './font';
-import {AbsoluteFill, Audio, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
 import reel from './reel.json';
 
 loadFont();
@@ -47,16 +47,6 @@ const Subtitle: React.FC<{line: Line}> = ({line}) => {
   );
 };
 
-const Title: React.FC = () => {
-  const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [0, 6, f(2.4), f(2.8)], [0, 1, 1, 0], {extrapolateRight: 'clamp'});
-  return (
-    <AbsoluteFill style={{alignItems: 'center', padding: '250px 90px 0', opacity}}>
-      <div style={{...text, fontSize: 88, lineHeight: 1.25, color: '#F6C453'}}>{reel.title}</div>
-    </AbsoluteFill>
-  );
-};
-
 const MissingClip: React.FC<{clip: Clip}> = ({clip}) => (
   <AbsoluteFill style={{background: '#4a0f26', alignItems: 'center', justifyContent: 'center'}}>
     <div style={{...text, WebkitTextStroke: undefined, fontSize: 60, color: '#d9a9b9'}}>
@@ -96,9 +86,6 @@ export const Reel: React.FC = () => (
         </Sequence>
       );
     })}
-    <Sequence durationInFrames={f(2.8)}>
-      <Title />
-    </Sequence>
     {exists('audio/music.mp3') ? <Audio src={staticFile('audio/music.mp3')} volume={musicVolume} loop /> : null}
   </AbsoluteFill>
 );
