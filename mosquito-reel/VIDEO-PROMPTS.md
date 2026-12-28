@@ -67,13 +67,13 @@ Keep faces, clothing, jewellery, embroidery, hands and background identical to t
 ```
 Premium Japanese 2D anime comedy action, hand-drawn look, dynamic smear frames and speed lines, one continuous shot with a lively handheld camera.
 
-The husband swings the electric swatter down with both hands and hits only air. He lands, spins around, swings again to the other side and misses again, stumbling comically and almost losing his balance, then settles in a wobbly fighting stance. The tiny mosquito dodges with lazy zig-zags, leaving a curved red light trail, always just out of reach.
+The husband swings the electric swatter down with both hands and hits only air. He lands, spins around, swings again to the other side and misses again, stumbling comically and almost losing his balance, then settles in a wobbly fighting stance. With every jump and swing his white dishdasha flies up and bunches around his thighs, and the wizar underneath stays clearly visible: a wrapped ankle-length white cloth with burgundy vertical stripes and a wide burgundy patterned hem border, swinging with his legs and always covering his knees. The tiny mosquito dodges with lazy zig-zags, leaving a curved red light trail, always just out of reach.
 
 In the background the wife stays seated, calm and unimpressed, and only takes one slow sip of milk tea.
 
 No words, only his short effort grunts in a warm male anime voice. Sound: fast whooshes, two electric zaps, darting mosquito buzz. No background music.
 
-Keep faces, clothing, kumma cap, shawl, jewellery, embroidery and background identical to the start frame. He always holds exactly one swatter. The mosquito stays tiny. No belt. No morphing, no flicker, no extra limbs or fingers, no on-screen text, no subtitles.
+Keep faces, clothing, kumma cap, shawl, wizar pattern, jewellery, embroidery and background identical to the start frame. He always holds exactly one swatter. The mosquito stays tiny. The wizar is one wrapped cloth, never trousers. No belt. No morphing, no flicker, no extra limbs or fingers, no on-screen text, no subtitles.
 ```
 
 ## Clip 4b
@@ -133,9 +133,9 @@ Keep the leader's design, scar, torn wing, wall and palm identical to the start 
 ```
 Premium Japanese 2D anime comedy, hand-drawn look, fast smear frames, one continuous shot, locked camera.
 
-0 to 0.5 second: the terrified couple stares at the camera. 0.5 to 1.8 seconds: both scream, turn around and sprint away from the camera through the open wooden door behind them into the house. 1.8 to 3 seconds: the wooden door slams shut hard from inside, dust shakes from the frame, and the camera holds on the closed door in the empty courtyard.
+0 to 0.5 second: the terrified couple stares at the camera, the husband clutching his hitched-up white dishdasha with both hands. 0.5 to 1.9 seconds: both scream, turn around and sprint away from the camera through the open wooden door behind them into the house. While he runs he keeps the dishdasha pulled up, so the wizar underneath is clearly visible from behind as well: a wrapped ankle-length white cloth with a burgundy vertical stripe and a wide burgundy patterned hem border, flapping around his legs and always covering his knees. 1.9 to 3 seconds: the wooden door slams shut hard from inside, dust shakes from the frame, and the camera holds on the closed door in the empty courtyard.
 
 No words, only one short comic scream from both. Sound: panicked footsteps, one very loud door slam, then silence. No background music.
 
-Keep faces, clothing, jewellery, embroidery and background identical to the start frame. She keeps holding the empty shoe as she runs. No belts. No morphing, no flicker, no extra limbs or people, no on-screen text, no subtitles.
+Keep faces, clothing, wizar pattern, jewellery, embroidery and background identical to the start frame. She keeps holding the empty shoe as she runs. The wizar is one wrapped cloth, never trousers. No belts. No morphing, no flicker, no extra limbs or people, no on-screen text, no subtitles.
 ```
