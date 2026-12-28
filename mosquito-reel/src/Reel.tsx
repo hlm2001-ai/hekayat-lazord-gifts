@@ -23,7 +23,8 @@ export const TOTAL_FRAMES = cursor + END_BLACK;
 const exists = (name: string) => getStaticFiles().some((file) => file.name === name);
 const startOf = (id: string) => clips.find((c) => c.id === id)!.from;
 
-const COLORS: Record<string, string> = {wife: '#FFFFFF', husband: '#FFFFFF', mosquito: '#FF6B5E'};
+// Mosquito lines: white with a red glow, readable on dark and red scenes.
+const MOSQUITO_GLOW = '0 0 3px rgba(20,4,10,1), 0 2px 8px rgba(20,4,10,0.95), 0 0 18px rgba(255,30,20,0.95), 0 0 36px rgba(200,0,0,0.9)';
 
 const text: React.CSSProperties = {
   fontFamily: 'Amiri, serif',
@@ -39,7 +40,7 @@ const Subtitle: React.FC<{line: Line}> = ({line}) => {
   return (
     // Bottom 420px stays clear of Instagram's own buttons and caption.
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', padding: '0 90px 420px'}}>
-      <div style={{...text, color: COLORS[line.who], opacity}}>
+      <div style={{...text, color: '#FFFFFF', opacity, ...(line.who === 'mosquito' ? {textShadow: MOSQUITO_GLOW} : {})}}>
         <div style={{fontSize: 84, lineHeight: 1.4}}>{line.ar}</div>
         <div style={{fontFamily: 'Montserrat, sans-serif', fontSize: 44, lineHeight: 1.3, direction: 'ltr'}}>{line.en}</div>
       </div>
