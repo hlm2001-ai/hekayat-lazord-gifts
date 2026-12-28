@@ -138,7 +138,7 @@ export const Reel: React.FC = () => (
     {exists('audio/music.mp3') ? <Audio src={staticFile('audio/music.mp3')} volume={musicVolume} loop /> : null}
     <Sequence name="Logo" from={TOTAL_FRAMES - OUTRO}>
       <Outro />
-      <Audio src={staticFile('audio/swarm.mp3')} />
+      <Audio src={staticFile('audio/night.mp3')} />
     </Sequence>
   </AbsoluteFill>
 );
