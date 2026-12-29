@@ -1,0 +1,449 @@
+{
+ "shots": [
+  {
+   "id": "01",
+   "clip": "01",
+   "from": 0,
+   "dur": 1.8,
+   "volume": 1.2
+  },
+  {
+   "id": "02",
+   "clip": "02",
+   "from": 0,
+   "dur": 1.5,
+   "volume": 1
+  },
+  {
+   "id": "03",
+   "clip": "03",
+   "from": 0,
+   "dur": 11.7,
+   "lines": [
+    {
+     "ar": "أقولك، رجّع هالتيس مكانه.",
+     "en": "Hey, put that goat back where it belongs.",
+     "start": 0.2,
+     "end": 3.05
+    },
+    {
+     "ar": "وليش ما تمسكيه إنتي؟",
+     "en": "Why don't you catch it?",
+     "start": 3.2,
+     "end": 4.9
+    },
+    {
+     "ar": "لابسة مخور يديد، مابا أوسخه.",
+     "en": "I'm wearing a new mukhawar. I'm not getting it dirty.",
+     "start": 4.98,
+     "end": 7.8
+    },
+    {
+     "ar": "عاد إلا المخور، أنا ما بيغلبني التيس أصلاً.",
+     "en": "Oh, anything but the mukhawar! No goat's ever going to beat me.",
+     "start": 7.92,
+     "end": 11.65
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "clip": "04",
+   "from": 0,
+   "dur": 2.8,
+   "volume": 0.9
+  },
+  {
+   "id": "05",
+   "clip": "05",
+   "from": 0.3,
+   "dur": 2.6,
+   "audio": "goat-05",
+   "volume": 1.25,
+   "fx": [
+    "flash"
+   ],
+   "lines": [
+    {
+     "ar": "سمعتك عمي.",
+     "en": "I heard that, buddy.",
+     "start": 0.35,
+     "end": 2.45
+    }
+   ]
+  },
+  {
+   "id": "06a",
+   "clip": "06",
+   "from": 0.5,
+   "dur": 1.2,
+   "volume": 0.85,
+   "zoom": [
+    1.85,
+    1.95
+   ],
+   "origin": "46% 2%",
+   "lines": [
+    {
+     "ar": "تعال بالطيب أحسن لك.",
+     "en": "Come quietly. It's better for you.",
+     "start": 0.25,
+     "end": 1.2
+    }
+   ]
+  },
+  {
+   "id": "06b",
+   "clip": "06",
+   "from": 1.7,
+   "dur": 1.85,
+   "volume": 0.85,
+   "lines": [
+    {
+     "ar": "تعال بالطيب أحسن لك.",
+     "en": "Come quietly. It's better for you.",
+     "start": 0,
+     "end": 1.8
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "clip": "07",
+   "from": 1.25,
+   "dur": 1.7,
+   "volume": 1
+  },
+  {
+   "id": "08",
+   "clip": "08",
+   "from": 0,
+   "dur": 4.85,
+   "audio": "goat-08",
+   "volume": 1,
+   "lines": [
+    {
+     "ar": "أوكي، بس عندك تأمين صحي؟",
+     "en": "Okay. But do you have health insurance?",
+     "start": 0.2,
+     "end": 4.8
+    }
+   ]
+  },
+  {
+   "id": "08b",
+   "clip": "08b",
+   "from": 0.4,
+   "dur": 1.8,
+   "volume": 0.7
+  },
+  {
+   "id": "09a",
+   "clip": "09",
+   "from": 0,
+   "dur": 0.7,
+   "volume": 1.3,
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "id": "09b",
+   "clip": "09",
+   "from": 1.55,
+   "dur": 1.45,
+   "volume": 1.2
+  },
+  {
+   "id": "10",
+   "clip": "10",
+   "from": 0.9,
+   "dur": 1.6,
+   "volume": 1,
+   "fx": [
+    "speed"
+   ]
+  },
+  {
+   "id": "11",
+   "clip": "11",
+   "from": 0.2,
+   "dur": 1.3,
+   "volume": 1.1
+  },
+  {
+   "id": "12",
+   "clip": "12",
+   "from": 0.1,
+   "dur": 1.9,
+   "volume": 0.9
+  },
+  {
+   "id": "13",
+   "clip": "13",
+   "from": 0,
+   "dur": 2.1,
+   "volume": 0.9
+  },
+  {
+   "id": "14",
+   "clip": "14",
+   "from": 0,
+   "dur": 4.65,
+   "volume": 1,
+   "lines": [
+    {
+     "ar": "شرايج تساعديني بدل عن تصوري؟",
+     "en": "How about helping instead of filming?",
+     "start": 0.4,
+     "end": 2.7
+    },
+    {
+     "ar": "عيل تقول ما يغلبك التيس!",
+     "en": "I thought no goat could beat you!",
+     "start": 2.85,
+     "end": 4.6
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "clip": "15",
+   "from": 0,
+   "dur": 5.75,
+   "audio": "goat-15",
+   "volume": 0.95,
+   "lines": [
+    {
+     "ar": "هذا ما تيس، هذا جني!",
+     "en": "That's no goat, that's a jinn!",
+     "start": 0.4,
+     "end": 2.5
+    },
+    {
+     "ar": "وقف عمي، بعدنا ما بدينا!",
+     "en": "Hold on, buddy. We haven't even started!",
+     "start": 2.6,
+     "end": 5.7
+    }
+   ]
+  },
+  {
+   "id": "16a",
+   "clip": "16",
+   "from": 0,
+   "dur": 0.5,
+   "volume": 1.1
+  },
+  {
+   "id": "16b",
+   "clip": "16",
+   "from": 1.05,
+   "dur": 1.5,
+   "volume": 1.1,
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "id": "17",
+   "clip": "17",
+   "from": 0.4,
+   "dur": 2.5,
+   "volume": 0.35
+  },
+  {
+   "id": "18",
+   "clip": "18",
+   "from": 0,
+   "dur": 2.6,
+   "volume": 1.05,
+   "lines": [
+    {
+     "ar": "مخوووورتيييي!",
+     "en": "MY MUKHAWAAAR!",
+     "start": 0.45,
+     "end": 2.1
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "clip": "19",
+   "from": 0.7,
+   "dur": 6.2,
+   "volume": 0.95,
+   "lines": [
+    {
+     "ar": "أنا طايح وإنتي تحاتي مخورتج؟!",
+     "en": "I'm down here, and you're worried about your mukhawar?!",
+     "start": 0.35,
+     "end": 2.75
+    },
+    {
+     "ar": "عاد إلا المخور، انته قلتها بنفسك!",
+     "en": "Anything but the mukhawar. You said it yourself!",
+     "start": 2.88,
+     "end": 6.1
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "clip": "20",
+   "from": 0,
+   "dur": 1.8,
+   "volume": 0.8
+  },
+  {
+   "id": "21",
+   "clip": "21",
+   "from": 0,
+   "dur": 6.9,
+   "audio": "goat-21",
+   "volume": 0.95,
+   "lines": [
+    {
+     "ar": "ها، تبا علف ولا شاي حليب؟",
+     "en": "So, hay or milk tea?",
+     "start": 0.45,
+     "end": 3.4
+    },
+    {
+     "ar": "عطيه علف، خلاص صار من الجماعة.",
+     "en": "Give him hay. He's one of us now.",
+     "start": 3.48,
+     "end": 6.8
+    }
+   ]
+  },
+  {
+   "id": "22",
+   "clip": "22",
+   "from": 0,
+   "dur": 1.9,
+   "volume": 1
+  },
+  {
+   "id": "22b",
+   "clip": "22b",
+   "from": 0.9,
+   "dur": 2.0,
+   "volume": 1
+  }
+ ],
+ "sfx": [
+  {
+   "src": "audio/s-boom2.mp3",
+   "shot": "05",
+   "at": 0,
+   "dur": 2.6,
+   "volume": 0.8
+  },
+  {
+   "src": "audio/s-boom.mp3",
+   "shot": "09a",
+   "at": 0,
+   "dur": 2,
+   "volume": 0.8
+  },
+  {
+   "src": "audio/s-boom2.mp3",
+   "shot": "15",
+   "at": 2.45,
+   "dur": 2.5,
+   "volume": 0.5
+  },
+  {
+   "src": "audio/s-boom.mp3",
+   "shot": "16b",
+   "at": 0,
+   "dur": 1.4,
+   "volume": 0.6
+  },
+  {
+   "src": "audio/s-heart.mp3",
+   "shot": "17",
+   "at": 0.0,
+   "dur": 2.5,
+   "volume": 1.5,
+   "trim": 0.2
+  },
+  {
+   "src": "audio/s-boom2.mp3",
+   "shot": "20",
+   "at": 0.2,
+   "dur": 1.6,
+   "volume": 0.45
+  },
+  {
+   "src": "audio/s-end2.mp3",
+   "shot": "22b",
+   "at": 0.05,
+   "dur": 1.95,
+   "volume": 0.9,
+   "fade": 0.04
+  },
+  {
+   "src": "audio/s-farm.mp3",
+   "shot": "01",
+   "at": 0,
+   "dur": 18,
+   "volume": 2.2,
+   "fade": 1
+  },
+  {
+   "src": "audio/s-farm.mp3",
+   "shot": "06a",
+   "at": 0,
+   "dur": 9,
+   "volume": 2.2,
+   "fade": 0.5
+  },
+  {
+   "src": "audio/s-farm.mp3",
+   "shot": "18",
+   "at": 0,
+   "dur": 19.5,
+   "volume": 2.2,
+   "fade": 0.5
+  }
+ ],
+ "music": [
+  {
+   "src": "audio/m-theme.mp3",
+   "fromShot": "01",
+   "at": 0,
+   "toShot": "04",
+   "toAt": 1.6,
+   "trim": 0,
+   "volume": 0.42,
+   "fadeOut": 0.04,
+   "duck": [
+    [
+     "03",
+     "04",
+     0.38
+    ]
+   ]
+  },
+  {
+   "src": "audio/m-battle.mp3",
+   "fromShot": "09a",
+   "at": 0,
+   "toShot": "16b",
+   "toAt": 0.45,
+   "trim": 0.95,
+   "volume": 0.42,
+   "fadeOut": 0.35,
+   "duck": [
+    [
+     "14",
+     "16a",
+     0.32
+    ]
+   ]
+  }
+ ],
+ "outro": 2.6
+}
