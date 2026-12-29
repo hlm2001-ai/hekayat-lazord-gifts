@@ -153,6 +153,10 @@ const Effect: React.FC<{sfx: Sfx}> = ({sfx}) => {
   );
 };
 
+const musicStart = f(reel.music.start);
+// The track is spliced inside a ducked shot, so its last phrase lands on the final shot.
+const musicJoin = startOf(reel.music.joinShot) + f(reel.music.joinAt);
+const musicTail = f(reel.music.endAt) - (TOTAL_FRAMES - musicJoin);
 const musicVolume = (frame: number) => {
   let v = reel.music.volume;
   for (const [from, to] of reel.music.duck) {
@@ -162,7 +166,7 @@ const musicVolume = (frame: number) => {
   }
   const end = startOf(reel.music.swell);
   v *= interpolate(frame, [end, end + 20], [1, 2.4], clamp);
-  return v * interpolate(frame, [0, 10, TOTAL_FRAMES - 36, TOTAL_FRAMES - 1], [0, 1, 1, 0], clamp);
+  return v * interpolate(frame, [musicStart, musicStart + 24, TOTAL_FRAMES - 36, TOTAL_FRAMES - 1], [0, 1, 1, 0], clamp);
 };
 
 export const Reel: React.FC = () => (
@@ -186,7 +190,12 @@ export const Reel: React.FC = () => (
         ))}
       </Sequence>
     ))}
-    <Audio src={staticFile('audio/music.mp3')} trimBefore={f(reel.music.trim)} volume={musicVolume} loop />
+    <Sequence from={musicStart} durationInFrames={musicJoin - musicStart} layout="none">
+      <Audio src={staticFile('audio/music.mp3')} trimBefore={f(reel.music.trim)} volume={(x) => musicVolume(x + musicStart)} />
+    </Sequence>
+    <Sequence from={musicJoin} layout="none">
+      <Audio src={staticFile('audio/music.mp3')} trimBefore={musicTail} volume={(x) => musicVolume(x + musicJoin)} />
+    </Sequence>
     {(reel.sfx as Sfx[]).map((s, i) => (
       <Effect key={i} sfx={s} />
     ))}

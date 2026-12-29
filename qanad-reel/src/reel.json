@@ -1,0 +1,393 @@
+{
+ "shots": [
+  {
+   "id": "02a",
+   "clip": "02",
+   "dur": 1.9,
+   "lines": [
+    {
+     "ar": "شفيج اليوم؟",
+     "en": "What's wrong today?",
+     "start": 0.2,
+     "end": 1.85
+    }
+   ]
+  },
+  {
+   "id": "01",
+   "clip": "01",
+   "dur": 5.9,
+   "lines": [
+    {
+     "ar": "خاطري أسافر، ملّيت من هالروتين.",
+     "en": "I want to travel. I'm so tired of this routine.",
+     "start": 1.1,
+     "end": 5.75
+    }
+   ]
+  },
+  {
+   "id": "02b",
+   "clip": "02",
+   "from": 2.3,
+   "dur": 1.7,
+   "lines": [
+    {
+     "ar": "وين تبي تسافري؟",
+     "en": "Where do you want to go?",
+     "start": 0.25,
+     "end": 1.65
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "clip": "03",
+   "dur": 5.6,
+   "lines": [
+    {
+     "ar": "مكان بارد، فيه خضرة وجلسات حلوة وقهوة.",
+     "en": "Somewhere cool and green, with lovely seating and coffee.",
+     "start": 0.2,
+     "end": 5.3
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "still": "04",
+   "dur": 1.6,
+   "move": {
+    "scale": [
+     1.08,
+     1.4
+    ],
+    "rotate": [
+     -2,
+     4
+    ],
+    "shake": 7
+   },
+   "fx": [
+    "speed"
+   ]
+  },
+  {
+   "id": "05",
+   "still": "05",
+   "dur": 1.4,
+   "move": {
+    "scale": [
+     1.3,
+     1.05
+    ],
+    "shake": 5,
+    "fast": true
+   },
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "id": "06",
+   "clip": "06",
+   "dur": 5,
+   "lines": [
+    {
+     "ar": "خلاص، ربطي الحزام.",
+     "en": "Alright, buckle up.",
+     "start": 0.2,
+     "end": 1.95
+    },
+    {
+     "ar": "الحيييين؟!",
+     "en": "Right now?!",
+     "start": 2.05,
+     "end": 3.2
+    },
+    {
+     "ar": "هيه يلا، لتس قوووو!",
+     "en": "Yeah, let's gooo!",
+     "start": 3.25,
+     "end": 4.95
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "still": "07",
+   "dur": 1.8,
+   "move": {
+    "scale": [
+     1.05,
+     1.22
+    ],
+    "shake": 6
+   },
+   "fx": [
+    "streaks"
+   ]
+  },
+  {
+   "id": "08",
+   "still": "08",
+   "dur": 1.8,
+   "move": {
+    "scale": [
+     1.0,
+     1.1
+    ]
+   },
+   "fx": [
+    "glow"
+   ]
+  },
+  {
+   "id": "09",
+   "clip": "09",
+   "dur": 5.8,
+   "lines": [
+    {
+     "ar": "لحظة… هذي شناص!",
+     "en": "Wait… this is Shinas!",
+     "start": 0.3,
+     "end": 3.55
+    },
+    {
+     "ar": "هيه، شناص الدولية.",
+     "en": "Yep. Shinas International.",
+     "start": 3.65,
+     "end": 5.75
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "still": "10",
+   "dur": 1.7,
+   "move": {
+    "scale": [
+     1.12,
+     1.02
+    ]
+   },
+   "fx": [
+    "glow"
+   ]
+  },
+  {
+   "id": "11",
+   "still": "11",
+   "dur": 1.5,
+   "move": {
+    "scale": [
+     1.02,
+     1.12
+    ]
+   },
+   "fx": [
+    "steam"
+   ]
+  },
+  {
+   "id": "12",
+   "still": "12",
+   "dur": 1.4,
+   "move": {
+    "scale": [
+     1.1,
+     1.02
+    ]
+   },
+   "fx": [
+    "tableSteam"
+   ]
+  },
+  {
+   "id": "13",
+   "clip": "13",
+   "dur": 2.8,
+   "lines": [
+    {
+     "ar": "ها، شرايج فالسفرة؟",
+     "en": "So, how do you like the trip?",
+     "start": 0.5,
+     "end": 2.75
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "clip": "14",
+   "dur": 4.95,
+   "lines": [
+    {
+     "ar": "وايد حبيييت، المكان يفتح النفس،",
+     "en": "I love it! This place lifts my spirits.",
+     "start": 0.4,
+     "end": 2.95
+    },
+    {
+     "ar": "لازم كل يوم تسفرني شناص!",
+     "en": "Take me to Shinas every day!",
+     "start": 3.02,
+     "end": 4.9
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "clip": "15",
+   "dur": 2.9,
+   "lines": [
+    {
+     "ar": "هذي حقي يالله.",
+     "en": "This one's mine!",
+     "start": 0.9,
+     "end": 2.85
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "clip": "16",
+   "dur": 4.04,
+   "lines": [
+    {
+     "ar": "يوه، شكلي برجع أزعل…",
+     "en": "Oh… I think I'm getting upset again…",
+     "start": 0.6,
+     "end": 4.0
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "clip": "17",
+   "dur": 2.95,
+   "lines": [
+    {
+     "ar": "أمزح، بالعافية عليج.",
+     "en": "I'm kidding! Enjoy it.",
+     "start": 0.15,
+     "end": 2.75
+    }
+   ]
+  },
+  {
+   "id": "18",
+   "clip": "18",
+   "dur": 4.95,
+   "lines": [
+    {
+     "ar": "أخوي، جيب لي واحد ثاني، بس لا تخليها تشوف.",
+     "en": "Bro, get me another one. Just don't let her see.",
+     "start": 0.3,
+     "end": 4.7
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "clip": "19",
+   "dur": 2.95,
+   "lines": [
+    {
+     "ar": "سمعتك تراه.",
+     "en": "I heard that.",
+     "start": 1.0,
+     "end": 2.8
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "still": "20",
+   "dur": 4.2,
+   "move": {
+    "scale": [
+     1.14,
+     1.0
+    ]
+   },
+   "fx": [
+    "glow"
+   ]
+  }
+ ],
+ "music": {
+  "start": 1.9,
+  "trim": 0,
+  "volume": 0.24,
+  "duck": [
+   [
+    "16",
+    "17"
+   ],
+   [
+    "19",
+    "20"
+   ]
+  ],
+  "swell": "20",
+  "endAt": 54.5,
+  "joinShot": "16",
+  "joinAt": 2
+ },
+ "sfx": [
+  {
+   "src": "audio/vortex.mp3",
+   "shot": "04",
+   "at": 0,
+   "dur": 1.7,
+   "volume": 0.8
+  },
+  {
+   "src": "audio/wallet.mp3",
+   "shot": "05",
+   "at": 0,
+   "dur": 1.4,
+   "volume": 0.7
+  },
+  {
+   "src": "audio/car.mp3",
+   "shot": "07",
+   "at": 0,
+   "dur": 2.4,
+   "volume": 0.55,
+   "fade": 0.3
+  },
+  {
+   "src": "audio/garden.mp3",
+   "shot": "08",
+   "at": 0,
+   "dur": 1.8,
+   "volume": 0.4,
+   "fade": 0.3
+  },
+  {
+   "src": "audio/garden.mp3",
+   "shot": "10",
+   "at": 0,
+   "dur": 4.6,
+   "volume": 0.5,
+   "fade": 0.4
+  },
+  {
+   "src": "audio/pour.mp3",
+   "shot": "11",
+   "at": 0,
+   "dur": 2.6,
+   "volume": 0.6,
+   "fade": 0.3
+  },
+  {
+   "src": "audio/garden.mp3",
+   "shot": "20",
+   "at": 0,
+   "dur": 4.2,
+   "volume": 0.5,
+   "fade": 0.4
+  }
+ ]
+}
