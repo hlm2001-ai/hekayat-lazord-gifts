@@ -47,7 +47,7 @@
    "lines": [
     {
      "ar": "مكان بارد، فيه خضرة وجلسات حلوة وقهوة.",
-     "en": "Somewhere cool and green, with lovely seating and coffee.",
+     "en": "Somewhere cool and green, with cozy seating and good coffee.",
      "start": 0.2,
      "end": 5.3
     }
@@ -146,7 +146,7 @@
    "lines": [
     {
      "ar": "ها، شرايج فالسفرة؟",
-     "en": "So, how do you like the trip?",
+     "en": "So, how's our little getaway?",
      "start": 0.5,
      "end": 2.75
     }
@@ -159,13 +159,13 @@
    "lines": [
     {
      "ar": "وايد حبيييت، المكان يفتح النفس،",
-     "en": "I love it! This place lifts my spirits.",
+     "en": "I love it! This place is so refreshing.",
      "start": 0.4,
      "end": 2.95
     },
     {
      "ar": "لازم كل يوم تسفرني شناص!",
-     "en": "Take me to Shinas every day!",
+     "en": "You need to take me on a trip to Shinas every day!",
      "start": 3.02,
      "end": 4.9
     }
@@ -178,7 +178,7 @@
    "lines": [
     {
      "ar": "هذي حقي يالله.",
-     "en": "This one's mine!",
+     "en": "Come on, that one's mine!",
      "start": 0.9,
      "end": 2.85
     }
@@ -191,7 +191,7 @@
    "lines": [
     {
      "ar": "يوه، شكلي برجع أزعل…",
-     "en": "Oh… I think I'm getting upset again…",
+     "en": "Uh-oh… I think I'm getting upset again.",
      "start": 0.6,
      "end": 4.0
     }
@@ -204,7 +204,7 @@
    "lines": [
     {
      "ar": "أمزح، بالعافية عليج.",
-     "en": "I'm kidding! Enjoy it.",
+     "en": "Just kidding! It's all yours.",
      "start": 0.15,
      "end": 2.75
     }
@@ -217,7 +217,7 @@
    "lines": [
     {
      "ar": "أخوي، جيب لي واحد ثاني، بس لا تخليها تشوف.",
-     "en": "Bro, get me another one. Just don't let her see.",
+     "en": "Bro, bring me another one. Just don't let her see it.",
      "start": 0.3,
      "end": 4.7
     }
