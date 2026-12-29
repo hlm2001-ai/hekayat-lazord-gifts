@@ -257,11 +257,9 @@
     "20"
    ]
   ],
-  "swell": "20",
   "endAt": 54.5,
   "joinShot": "16",
-  "joinAt": 2,
-  "swell_gain": 4
+  "joinAt": 2
  },
  "sfx": [
   {
@@ -269,7 +267,7 @@
    "shot": "20",
    "at": 0,
    "dur": 5,
-   "volume": 0.4,
+   "volume": 0.8,
    "fade": 0.4
   }
  ]

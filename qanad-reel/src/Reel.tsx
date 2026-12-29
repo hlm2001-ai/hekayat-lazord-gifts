@@ -167,9 +167,22 @@ const musicVolume = (frame: number) => {
     const b = startOf(to);
     v *= interpolate(frame, [a - 6, a, b, b + 14], [1, 0.12, 0.12, 1], clamp);
   }
-  const end = startOf(reel.music.swell);
-  v *= interpolate(frame, [end, end + 20], [1, reel.music.swell_gain], clamp);
-  return v * interpolate(frame, [musicStart, musicStart + 24, TOTAL_FRAMES - 36, TOTAL_FRAMES - 1], [0, 1, 1, 0], clamp);
+  // No music under the logo: only the garden at night.
+  const end = startOf('20');
+  return v * interpolate(frame, [musicStart, musicStart + 24, end, end + LOGO_IN + 8], [0, 1, 1, 0], clamp);
+};
+
+// Logo and handle in the night sky, above the garden sign.
+const LOGO_IN = 20;
+const Outro: React.FC = () => {
+  const frame = useCurrentFrame();
+  const show = interpolate(frame, [LOGO_IN, LOGO_IN + 16], [0, 1], clamp);
+  return (
+    <AbsoluteFill style={{alignItems: 'center', paddingTop: 262, opacity: show, translate: `0 ${(1 - show) * 18}px`, filter: 'drop-shadow(0 0 4px rgba(8,8,24,0.7)) drop-shadow(0 3px 16px rgba(8,8,24,0.85))'}}>
+      <Img src={staticFile('logo.svg')} style={{width: 600}} />
+      <div dir="ltr" style={{fontFamily: 'Montserrat, sans-serif', fontSize: 46, color: '#fff', marginTop: 24, letterSpacing: 1}}>@thehlmverse</div>
+    </AbsoluteFill>
+  );
 };
 
 export const Reel: React.FC = () => (
@@ -193,6 +206,9 @@ export const Reel: React.FC = () => (
         ))}
       </Sequence>
     ))}
+    <Sequence name="Logo" from={startOf('20')}>
+      <Outro />
+    </Sequence>
     <Sequence from={musicStart} durationInFrames={musicJoin - musicStart} layout="none">
       <Audio src={staticFile('audio/music.mp3')} trimBefore={f(reel.music.trim)} volume={(x) => musicVolume(x + musicStart)} />
     </Sequence>
