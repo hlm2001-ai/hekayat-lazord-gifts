@@ -332,7 +332,8 @@
   "swell": "20",
   "endAt": 54.5,
   "joinShot": "16",
-  "joinAt": 2
+  "joinAt": 2,
+  "swell_gain": 4
  },
  "sfx": [
   {

@@ -27,14 +27,17 @@ const Subtitle: React.FC<{line: Line}> = ({line}) => {
   const frame = useCurrentFrame();
   return (
     // Bottom 420px stays clear of Instagram's own buttons and caption.
-    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', padding: '0 90px 420px'}}>
+    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', padding: '0 20px 394px'}}>
       <div
         style={{
           opacity: interpolate(frame, [0, 3], [0, 1], clamp),
           color: '#fff',
           textAlign: 'center',
           textWrap: 'balance',
-          textShadow: '0 0 4px rgba(20,4,10,1), 0 2px 8px rgba(20,4,10,0.95), 0 0 24px rgba(20,4,10,0.85)',
+          padding: '26px 70px',
+          // Soft shade so white text stays readable over the white dishdasha.
+          background: 'radial-gradient(closest-side, rgba(14,6,10,0.62), rgba(14,6,10,0.42) 60%, rgba(14,6,10,0))',
+          textShadow: '0 0 3px rgba(20,4,10,1), 0 0 6px rgba(20,4,10,1), 0 2px 10px rgba(20,4,10,1), 0 0 26px rgba(20,4,10,0.9)',
         }}
       >
         <div style={{fontFamily: 'Amiri, serif', fontSize: 72, lineHeight: 1.4, direction: 'rtl'}}>{line.ar}</div>
@@ -165,7 +168,7 @@ const musicVolume = (frame: number) => {
     v *= interpolate(frame, [a - 6, a, b, b + 14], [1, 0.12, 0.12, 1], clamp);
   }
   const end = startOf(reel.music.swell);
-  v *= interpolate(frame, [end, end + 20], [1, 2.4], clamp);
+  v *= interpolate(frame, [end, end + 20], [1, reel.music.swell_gain], clamp);
   return v * interpolate(frame, [musicStart, musicStart + 24, TOTAL_FRAMES - 36, TOTAL_FRAMES - 1], [0, 1, 1, 0], clamp);
 };
 
