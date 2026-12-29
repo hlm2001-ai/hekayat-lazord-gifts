@@ -1,25 +1,25 @@
 import cv2,numpy as np,os
 from concurrent.futures import ThreadPoolExecutor as P
-F=[cv2.imread(f'k13/{i:03d}.png') for i in range(1,74)];N=cv2.imread('n13.png')
+F=[cv2.imread(f'k13/{i:03d}.png') for i in range(1,74)];N=cv2.imread('n13d.png')
 g=lambda x:cv2.cvtColor(x,cv2.COLOR_BGR2GRAY)
 h3=lambda M:np.vstack([M,[0,0,1]])
-C=np.array([610,525,1.]);z=np.load('q13.npz');V=z['Q'].copy();am=lambda p:np.hstack([p[:4].reshape(2,2),(p[4:]-p[:4].reshape(2,2)@C[:2])[:,None]]);A=am(z['a'])
+C=np.array([610,525,1.]);z=np.load('q13b.npz');V=z['Q'].copy();am=lambda p:np.hstack([p[:4].reshape(2,2),(p[4:]-p[:4].reshape(2,2)@C[:2])[:,None]]);A=am(z['a'])
 x=np.arange(73)
 for c in range(6):
     v=V[:,c];w=np.pad(v,3,'edge')
     s=2. if c<4 else .7; kk=np.exp(-np.arange(-3,4)**2/(2*s*s));V[:,c]=np.convolve(w,kk/kk.sum(),'valid')
 def TM(v,s=None):
     a=v[0]*np.cos(v[1]);b=v[0]*np.sin(v[1]);L=np.array([[a,-b],[b,a]]);t=v[2:]-L@C[:2];return np.hstack([L,t[:,None]])
-poly=np.array([(578,488),(580,507),(576,511),(575,516),(577,521),(576,526),(577,532),(579,535),(577,540),(579,545),(580,547),(579,551),(582,555),(586,556),(587,560),(588,567),(592,570),(605,572),(620,572),(634,569),(645,575),(655,579),(660,580),(670,586),(680,592),(690,599),(691,585),(690,570),(687,555),(684,548),(681,546),(677,545),(672,536),(666,524),(662,515),(658,513),(650,510),(645,505),(646,490),(647,487),(642,482),(625,479.5),(612,479),(595,480),(582,483)])
+poly=np.array([(577.5,487),(579.5,500),(582.5,530),(586,557),(588,567),(593,570),(612,572),(626,570),(637,565),(640,565),(652,569),(660,575),(668,578),(680,579),(692,588),(704,598),(705,590),(704,575),(702,560),(698,548),(694,543),(690,541),(684,532),(676,520),(671,512),(667,510),(661,509),(655,504),(645,499),(645.5,490),(647,487),(642,482),(625,479.5),(612,479),(595,480),(582,483)])
 m=np.zeros((5120,2880),np.uint8);cv2.fillPoly(m,[np.int32(poly*4)],255)
 m=cv2.GaussianBlur(cv2.resize(m,(720,1280),interpolation=3).astype(np.float32)/255,(0,0),.7)
-os.makedirs('o13f',exist_ok=True)
+os.makedirs('o13g',exist_ok=True)
 yy,xx=np.mgrid[0:1280,0:720].astype(np.float32)
 # lengthen the wrist so that it reaches into the original sleeve
 u=xx.copy()
-D=24.;t=np.clip((xx-652)/(688+D-652),0,1);src=652+t*(688-652);src=np.where(xx>652,np.where(xx>688+D,xx-D,src),xx)
-N=cv2.remap(N,src.astype(np.float32),(yy+5*t).astype(np.float32),cv2.INTER_LANCZOS4)
-m=cv2.remap(m,src.astype(np.float32),(yy+5*t).astype(np.float32),cv2.INTER_LINEAR)
+D=9.;t=np.clip((xx-662)/(698+D-662),0,1);src=662+t*(698-662);src=np.where(xx>662,np.where(xx>698+D,xx-D,src),xx)
+N=cv2.remap(N,src.astype(np.float32),(yy).astype(np.float32),cv2.INTER_LANCZOS4)
+m=cv2.remap(m,src.astype(np.float32),(yy).astype(np.float32),cv2.INTER_LINEAR)
 BT=np.load('trk13.npz')['body'];bp=np.array([610,520,1.])
 def bodyM():
     j=np.arange(73);q=np.einsum('nij,j->ni',BT,bp);sc=np.hypot(BT[:,0,0],BT[:,1,0]);ro=np.arctan2(BT[:,1,0],BT[:,0,0])
@@ -55,14 +55,14 @@ def comp(i):
     oa=cv2.GaussianBlur((old>0).astype(np.float32),(0,0),.8)[...,None]
     b=pl*oa+f*(1-oa)
     w=cv2.warpAffine(N,W,(720,1280),flags=cv2.INTER_LANCZOS4).astype(np.float32);a=a[...,None]
-    o=np.clip(w*a+b*(1-a),0,255).astype(np.uint8);cv2.imwrite(f'o13f/{i+1:03d}.png',o);return o
+    o=np.clip(w*a+b*(1-a),0,255).astype(np.uint8);cv2.imwrite(f'o13g/{i+1:03d}.png',o);return o
 with P(4) as e: O=list(e.map(comp,range(73)))
 r=lambda x:cv2.resize(x[410:630,510:720],None,fx=2.3,fy=2.3,interpolation=3)
 J=[O[i-1] for i in (1,10,14,18,24,31,37,43,50,56,64,73)]
-cv2.imwrite('v13.png',np.vstack([np.hstack([r(f) for f in J[i:i+4]]) for i in(0,4,8)]))
+cv2.imwrite('v13g.png',np.vstack([np.hstack([r(f) for f in J[i:i+4]]) for i in(0,4,8)]))
 
 r=lambda x:cv2.resize(x[430:610,570:720],None,fx=4,fy=4.,interpolation=3)
 J=[O[i-1] for i in (1,16,30,43,50,73)]
-cv2.imwrite('w13.png',np.vstack([np.hstack([r(f) for f in J[i:i+3]]) for i in(0,3)]))
+cv2.imwrite('w13g.png',np.vstack([np.hstack([r(f) for f in J[i:i+3]]) for i in(0,3)]))
 D=[float(np.abs(O[i].astype(int)-O[i-1])[430:640,540:].mean()) for i in range(1,73)];D0=[float(np.abs(F[i].astype(int)-F[i-1])[430:640,540:].mean()) for i in range(1,73)]
 print('max diff new/old',max(D),max(D0),'worst ratio',max(a/b for a,b in zip(D,D0)))
