@@ -18,9 +18,7 @@ const shots = (reel.shots as unknown as Shot[]).map((shot) => {
   cursor += f(shot.dur);
   return {...shot, at, frames: f(shot.dur)};
 });
-const FILM_FRAMES = cursor;
-const OUTRO_FRAMES = f(reel.outro);
-export const TOTAL_FRAMES = FILM_FRAMES + OUTRO_FRAMES;
+export const TOTAL_FRAMES = cursor;
 const startOf = (id: string) => shots.find((s) => s.id === id)!.at;
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -114,15 +112,13 @@ const MusicTrack: React.FC<{track: Music}> = ({track}) => {
   );
 };
 
-// Closing logo and handle, with no music.
+// Closing logo and handle in the sunset sky above the whole farm, with no music.
 const Outro: React.FC = () => {
-  const show = interpolate(useCurrentFrame(), [5, 17], [0, 1], clamp);
+  const show = interpolate(useCurrentFrame(), [0, 14], [0, 1], clamp);
   return (
-    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', background: 'radial-gradient(circle at 50% 45%, #3a1a0c, #120704 75%)'}}>
-      <div style={{opacity: show, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <Img src={staticFile('logo.svg')} style={{width: 640}} />
-        <div dir="ltr" style={{fontFamily: 'Montserrat, sans-serif', fontSize: 48, color: '#fff', marginTop: 30, letterSpacing: 1}}>@thehlmverse</div>
-      </div>
+    <AbsoluteFill style={{alignItems: 'center', paddingTop: 215, opacity: show, translate: `0 ${(1 - show) * 18}px`, filter: 'drop-shadow(0 0 5px rgba(70,20,10,0.75)) drop-shadow(0 3px 18px rgba(70,20,10,0.7))'}}>
+      <Img src={staticFile('logo.svg')} style={{width: 620}} />
+      <div dir="ltr" style={{fontFamily: 'Montserrat, sans-serif', fontSize: 52, fontWeight: 600, color: '#fff', marginTop: 24, letterSpacing: 1}}>@thehlmverse</div>
     </AbsoluteFill>
   );
 };
@@ -144,7 +140,7 @@ export const Reel: React.FC = () => (
         ))}
       </Sequence>
     ))}
-    <Sequence name="Logo" from={FILM_FRAMES}>
+    <Sequence name="Logo" from={startOf('23') + f(reel.logoAt)}>
       <Outro />
     </Sequence>
     {(reel.music as unknown as Music[]).map((track) => (
