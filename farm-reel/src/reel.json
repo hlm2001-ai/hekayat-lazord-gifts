@@ -174,20 +174,33 @@
    "id": "14",
    "clip": "14b",
    "from": 0,
-   "dur": 4.65,
+   "dur": 2.3,
    "volume": 1,
    "lines": [
     {
      "ar": "شرايج تساعديني بدل عن تصوري؟",
      "en": "How about helping instead of filming?",
      "start": 0.4,
-     "end": 2.7
-    },
+     "end": 2.3
+    }
+   ]
+  },
+  {
+   "id": "14w",
+   "clip": "14b",
+   "from": 2.3,
+   "dur": 1.95,
+   "zoom": [
+    1.85,
+    1.92
+   ],
+   "origin": "100% 12%",
+   "lines": [
     {
      "ar": "عيل تقول ما يغلبك التيس!",
      "en": "I thought no goat could beat you!",
-     "start": 2.85,
-     "end": 4.6
+     "start": 0.08,
+     "end": 1.9
     }
    ]
   },
