@@ -1,7 +1,9 @@
 # Deepens and roughens the goat's lines, leaving other voices untouched.
 import subprocess,numpy as np,re
 SR=48000;TARGET=86
-LINES={'05':(0,.78,2.6),'08':(0,.32,4.62),'15':(2.5,2.68,5.46),'21':(3.42,3.5,6.56)}
+# second pitch step, formants kept, for lines that were shouted high
+EXTRA={'15b':.78}
+LINES={'05':(0,.78,2.6),'08':(0,.32,4.62),'15b':(2.05,2.3,5.4),'21':(3.42,3.5,6.56)}
 def load(p,af=None):
     a=['ffmpeg','-v','error','-i',p]+(['-af',af] if af else [])+['-ac','2','-ar',str(SR),'-f','f32le','-']
     return np.frombuffer(subprocess.run(a,capture_output=True,check=True).stdout,np.float32).reshape(-1,2)
@@ -16,7 +18,8 @@ def f0(x,a,b):
 rms=lambda x,a,b:x[int(a*SR):int(b*SR)].std()
 for c,(cut,a,b) in LINES.items():
     src=f'../clips/clip-{c}.mp4';x=load(src);p0=f0(x,a,b);r=float(np.clip(TARGET/p0,.66,.84))
-    y=load(src,f'rubberband=pitch={r:.3f}:formant=shifted:pitchq=quality,asplit=2[a][b];[b]volume=9dB,asoftclip=type=tanh,highpass=f=180,lowpass=f=2800,volume=-11dB[c];[a][c]amix=inputs=2:normalize=0,bass=g=4:f=105,aecho=0.9:0.5:38|71:0.14|0.08')
+    pre=f'rubberband=pitch={EXTRA[c]}:formant=preserved:pitchq=quality,' if c in EXTRA else ''
+    y=load(src,pre+f'rubberband=pitch={r:.3f}:formant=shifted:pitchq=quality,asplit=2[a][b];[b]volume=9dB,asoftclip=type=tanh,highpass=f=180,lowpass=f=2800,volume=-11dB[c];[a][c]amix=inputs=2:normalize=0,bass=g=4:f=105,aecho=0.9:0.5:38|71:0.14|0.08')
     n=min(len(x),len(y));x,y=x[:n].copy(),y[:n]
     e=lambda z:np.convolve(np.abs(z[int(a*SR):int(b*SR)].mean(1)),np.ones(480)/480,'same')[::48]
     ex,ey=e(x)-e(x).mean(),e(y)-e(y).mean();lag=np.correlate(ey,ex,'full').argmax()-(len(ex)-1)
