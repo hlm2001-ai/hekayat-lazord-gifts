@@ -149,8 +149,8 @@
   {
    "id": "10",
    "clip": "10c",
-   "from": 0.9,
-   "dur": 1.6,
+   "from": 0.4,
+   "dur": 1.8,
    "volume": 1,
    "fx": [
     "speed"
@@ -208,7 +208,7 @@
    "id": "15",
    "clip": "15",
    "from": 0,
-   "dur": 5.75,
+   "dur": 2.4,
    "audio": "goat-15",
    "volume": 0.95,
    "lines": [
@@ -216,13 +216,33 @@
      "ar": "هذا ما تيس، هذا جني!",
      "en": "That's no goat, that's a jinn!",
      "start": 0.4,
-     "end": 2.5
-    },
+     "end": 2.4
+    }
+   ],
+   "zoom": [
+    1.85,
+    1.95
+   ],
+   "origin": "8% 0%"
+  },
+  {
+   "id": "15g",
+   "clip": "15",
+   "from": 2.4,
+   "dur": 3.35,
+   "audio": "goat-15",
+   "volume": 0.95,
+   "zoom": [
+    2.0,
+    2.15
+   ],
+   "origin": "100% 52%",
+   "lines": [
     {
      "ar": "وقف عمي، بعدنا ما بدينا!",
      "en": "Slow down, buddy! We're just getting started!",
-     "start": 2.6,
-     "end": 5.7
+     "start": 0.15,
+     "end": 3.3
     }
    ]
   },
@@ -354,8 +374,8 @@
   },
   {
    "src": "audio/s-boom2.mp3",
-   "shot": "15",
-   "at": 2.45,
+   "shot": "15g",
+   "at": 0.05,
    "dur": 2.5,
    "volume": 0.5
   },
