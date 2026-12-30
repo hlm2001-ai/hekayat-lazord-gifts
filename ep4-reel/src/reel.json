@@ -1,35 +1,237 @@
 {
  "shots": [
-  {"id": "01", "clip": "01", "from": 0, "dur": 4.7, "lines": [
-   {"ar": "ثلاث حلقات وأنا أركض وأتصفّع، وحتى اسم ما عندي!", "en": "Three episodes of running and getting slapped, and I don't even have a name!", "start": 0.1, "end": 4.65}]},
-  {"id": "02a", "clip": "02", "from": 0, "dur": 1.9, "lines": [
-   {"ar": "وأنا كل يوم أكشخ بمخورة يديدة، وحتى اسم ما عندي!", "en": "And I dress up in a new mukhawar every day, and I don't even have a name!", "start": 0.15, "end": 4.65}]},
-  {"id": "03", "clip": "03", "from": 0, "dur": 1.6, "volume": 0.35},
-  {"id": "02b", "clip": "02", "from": 3.5, "dur": 1.3},
-  {"id": "04", "clip": "04", "from": 0, "dur": 3.8, "lines": [
-   {"ar": "خلصنا من البعوض والتيس، الحين خلونا نحل هالموضوع.", "en": "We're done with the mosquitoes and the goat. Now let's sort this out.", "start": 0, "end": 3.75}]},
-  {"id": "05", "clip": "05", "from": 0, "dur": 4.7, "lines": [
-   {"ar": "اختاروا لنا أسماء حلوة، بس لا تفشلونا بليز.", "en": "Pick nice names for us, but please don't embarrass us.", "start": 0.1, "end": 4.65}]},
-  {"id": "06", "clip": "06", "from": 0, "dur": 2.9, "volume": 0.85, "lines": [
-   {"ar": "وأنا عطوني اسم فيه هيبة.", "en": "And give me a name with some prestige.", "start": 0.1, "end": 2.6}]},
-  {"id": "07", "clip": "07", "from": 0, "dur": 2.7, "audio": "goat-07", "volume": 1.5, "fx": ["whip"], "lines": [
-   {"ar": "هيبة؟ انته؟!", "en": "Prestige? You?!", "start": 0.2, "end": 2.4}]},
-  {"id": "08", "clip": "08", "from": 0, "dur": 2.7, "volume": 1.25, "fx": ["hit"], "lines": [
-   {"ar": "انته بعدك تلحقني؟!", "en": "You're still chasing me?!", "start": 0.1, "end": 2.6}]},
-  {"id": "09", "clip": "09", "from": 0, "dur": 3.5, "lines": [
-   {"ar": "يلا، ننتظر اقتراحاتكم فالكومنتات.", "en": "Alright, we're waiting for your suggestions in the comments.", "start": 0.15, "end": 3.35}]},
-  {"id": "10", "clip": "10", "from": 0, "dur": 3.8, "audio": "mosquito-10", "volume": 1.4, "lines": [
-   {"ar": "وأنا محد بيسمّيني؟", "en": "And nobody's going to name me?", "start": 0.15, "end": 3.75, "top": true}]},
-  {"id": "11a", "clip": "11", "from": 0, "dur": 3.1, "fx": ["shake"], "lines": [
-   {"ar": "يوووووووه! حتى إنتي رجعتي؟!", "en": "Aaaaaah! Even you came back?!", "start": 0, "end": 3.1}]},
-  {"id": "11b", "clip": "11", "from": 3.45, "dur": 1.55, "volume": 1.1, "fx": ["rumble"]}
+  {
+   "id": "01",
+   "clip": "01",
+   "from": 0,
+   "dur": 4.6,
+   "lines": [
+    {
+     "ar": "ثلاث حلقات وأنا أركض وأتصفّع، وحتى اسم ما عندي!",
+     "en": "Three episodes of running and getting slapped, and I don't even have a name!",
+     "start": 0.1,
+     "end": 4.6
+    }
+   ]
+  },
+  {
+   "id": "02a",
+   "clip": "02",
+   "from": 0,
+   "dur": 1.9,
+   "lines": [
+    {
+     "ar": "وأنا كل يوم أكشخ بمخورة يديدة، وحتى اسم ما عندي!",
+     "en": "And I dress up in a new mukhawar every day, and I don't even have a name!",
+     "start": 0.15,
+     "end": 1.9
+    },
+    {
+     "ar": "وأنا كل يوم أكشخ بمخورة يديدة، وحتى اسم ما عندي!",
+     "en": "And I dress up in a new mukhawar every day, and I don't even have a name!",
+     "start": 1.9,
+     "end": 3.5,
+     "drop": true
+    },
+    {
+     "ar": "وأنا كل يوم أكشخ بمخورة يديدة، وحتى اسم ما عندي!",
+     "en": "And I dress up in a new mukhawar every day, and I don't even have a name!",
+     "start": 3.5,
+     "end": 4.6
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "clip": "03",
+   "from": 1.4,
+   "dur": 1.6,
+   "volume": 0.35
+  },
+  {
+   "id": "02b",
+   "clip": "02",
+   "from": 3.5,
+   "dur": 1.15
+  },
+  {
+   "id": "04",
+   "clip": "04",
+   "from": 0,
+   "dur": 3.7,
+   "lines": [
+    {
+     "ar": "خلصنا من البعوض والتيس، الحين خلونا نحل هالموضوع.",
+     "en": "We're done with the mosquitoes and the goat. Now let's sort this out.",
+     "start": 0,
+     "end": 3.7
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "clip": "05",
+   "from": 0,
+   "dur": 4.6,
+   "lines": [
+    {
+     "ar": "اختاروا لنا أسماء حلوة، بس لا تفشلونا بليز.",
+     "en": "Pick nice names for us, but please don't embarrass us.",
+     "start": 0.1,
+     "end": 4.6,
+     "low": true
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "clip": "06",
+   "from": 0,
+   "dur": 2.65,
+   "volume": 0.85,
+   "lines": [
+    {
+     "ar": "وأنا عطوني اسم فيه هيبة.",
+     "en": "And give me a name with some prestige.",
+     "start": 0.1,
+     "end": 2.6
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "clip": "07",
+   "from": 0,
+   "dur": 2.55,
+   "audio": "goat-07",
+   "volume": 1.5,
+   "fx": [
+    "whip"
+   ],
+   "lines": [
+    {
+     "ar": "هيبة؟ انته؟!",
+     "en": "Prestige? You?!",
+     "start": 0.2,
+     "end": 2.4
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "clip": "08",
+   "from": 0,
+   "dur": 2.45,
+   "volume": 1.25,
+   "fx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "ar": "انته بعدك تلحقني؟!",
+     "en": "You're still chasing me?!",
+     "start": 0.1,
+     "end": 2.45
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "clip": "09",
+   "from": 0,
+   "dur": 3.3,
+   "lines": [
+    {
+     "ar": "يلا، ننتظر اقتراحاتكم فالكومنتات.",
+     "en": "Alright, we're waiting for your suggestions in the comments.",
+     "start": 0.15,
+     "end": 3.3
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "clip": "10",
+   "from": 0,
+   "dur": 3.75,
+   "audio": "mosquito-10",
+   "volume": 1.4,
+   "lines": [
+    {
+     "ar": "وأنا محد بيسمّيني؟",
+     "en": "And nobody's going to name me?",
+     "start": 0.15,
+     "end": 3.75,
+     "top": true
+    }
+   ]
+  },
+  {
+   "id": "11a",
+   "clip": "11",
+   "from": 0,
+   "dur": 3.05,
+   "fx": [
+    "shake"
+   ],
+   "lines": [
+    {
+     "ar": "يوووووووه! حتى إنتي رجعتي؟!",
+     "en": "Aaaaaah! Even you came back?!",
+     "start": 0,
+     "end": 3.05
+    }
+   ]
+  },
+  {
+   "id": "11b",
+   "clip": "11",
+   "from": 3.45,
+   "dur": 1.55,
+   "volume": 1.1,
+   "fx": [
+    "rumble"
+   ]
+  }
  ],
- "voiceOver": {"clip": "02", "fromShot": "03", "from": 1.9, "dur": 1.6},
+ "voiceOver": {
+  "clip": "02",
+  "fromShot": "03",
+  "from": 1.9,
+  "dur": 1.6
+ },
  "outro": 1.9,
  "sfx": [
-  {"src": "audio/s-goat.mp3", "shot": "06", "at": 2.35, "dur": 0.9, "volume": 0.7},
-  {"src": "audio/s-buzz.mp3", "shot": "09", "at": 2.9, "dur": 1.5, "volume": 0.5, "trim": 0.8},
-  {"src": "audio/s-zoom.mp3", "shot": "11a", "at": 3.0, "dur": 2.4, "volume": 0.8, "fade": 0.05},
-  {"src": "audio/s-logo.mp3", "shot": "11b", "at": 1.6, "dur": 1.85, "volume": 0.6, "fade": 0.05}
+  {
+   "src": "audio/s-goat.mp3",
+   "shot": "06",
+   "at": 2.1,
+   "dur": 0.9,
+   "volume": 0.7
+  },
+  {
+   "src": "audio/s-buzz.mp3",
+   "shot": "09",
+   "at": 2.7,
+   "dur": 1.5,
+   "volume": 0.5,
+   "trim": 0.8
+  },
+  {
+   "src": "audio/s-zoom.mp3",
+   "shot": "11a",
+   "at": 2.95,
+   "dur": 2.4,
+   "volume": 0.8,
+   "fade": 0.05
+  },
+  {
+   "src": "audio/s-logo.mp3",
+   "shot": "11b",
+   "at": 1.6,
+   "dur": 1.85,
+   "volume": 0.6,
+   "fade": 0.05
+  }
  ]
 }

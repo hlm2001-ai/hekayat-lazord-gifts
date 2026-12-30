@@ -7,7 +7,7 @@ loadFont();
 export const FPS = 30;
 const f = (seconds: number) => Math.round(seconds * FPS);
 
-type Line = {ar: string; en: string; start: number; end: number; top?: boolean};
+type Line = {ar: string; en: string; start: number; end: number; top?: boolean; low?: boolean; drop?: boolean};
 type Shot = {id: string; clip: string; audio?: string; from: number; dur: number; volume?: number; fx?: string[]; lines?: Line[]};
 type Sfx = {src: string; shot: string; at: number; dur: number; trim?: number; volume: number; fade?: number};
 
@@ -26,20 +26,20 @@ const Subtitle: React.FC<{line: Line}> = ({line}) => {
   const frame = useCurrentFrame();
   return (
     // Bottom 380px and top 220px stay clear of Instagram's own buttons and caption.
-    <AbsoluteFill style={{justifyContent: line.top ? 'flex-start' : 'flex-end', alignItems: 'center', padding: line.top ? '215px 30px 0' : '0 30px 380px'}}>
+    <AbsoluteFill style={{justifyContent: line.top ? 'flex-start' : 'flex-end', alignItems: 'center', padding: line.top ? '215px 30px 0' : `0 30px ${line.drop ? 130 : line.low ? 275 : 380}px`}}>
       <div
         style={{
-          opacity: interpolate(frame, [0, 3], [0, 1], clamp),
+          opacity: line.start > 1 ? 1 : interpolate(frame, [0, 3], [0, 1], clamp),
           color: '#fff',
           textAlign: 'center',
           textWrap: 'balance',
           padding: '26px 60px',
-          background: 'radial-gradient(closest-side, rgba(8,6,18,0.6), rgba(8,6,18,0.4) 60%, rgba(8,6,18,0))',
+          background: 'radial-gradient(closest-side, rgba(8,6,18,0.72), rgba(8,6,18,0.55) 65%, rgba(8,6,18,0))',
           textShadow: '0 0 3px rgba(8,4,14,1), 0 0 6px rgba(8,4,14,1), 0 2px 10px rgba(8,4,14,1), 0 0 26px rgba(8,4,14,0.9)',
         }}
       >
         <div style={{fontFamily: 'Amiri, serif', fontSize: 70, lineHeight: 1.38, direction: 'rtl'}}>{line.ar}</div>
-        <div style={{fontFamily: 'Montserrat, sans-serif', fontSize: 36, lineHeight: 1.3, direction: 'ltr'}}>{line.en}</div>
+        <div style={{fontFamily: 'Montserrat, sans-serif', fontSize: 37, fontWeight: 500, lineHeight: 1.3, direction: 'ltr'}}>{line.en}</div>
       </div>
     </AbsoluteFill>
   );
@@ -86,7 +86,7 @@ const Outro: React.FC = () => {
   const frame = useCurrentFrame();
   const show = interpolate(frame, [2, 12], [0, 1], clamp);
   return (
-    <AbsoluteFill style={{overflow: 'hidden', opacity: interpolate(frame, [0, 5], [0, 1], clamp)}}>
+    <AbsoluteFill style={{overflow: 'hidden'}}>
       <Img src={staticFile('end.png')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       <AbsoluteFill style={{background: 'linear-gradient(rgba(6,8,24,0.72), rgba(6,8,24,0.5) 38%, rgba(6,8,24,0.12) 60%)', opacity: show}} />
       <AbsoluteFill style={{alignItems: 'center', paddingTop: 330, opacity: show, translate: `0 ${(1 - show) * 18}px`, filter: 'drop-shadow(0 3px 18px rgba(4,6,20,0.8))'}}>
@@ -126,7 +126,7 @@ export const Reel: React.FC = () => (
     </Sequence>
     {shots.flatMap((shot) =>
       (shot.lines ?? []).map((line) => (
-        <Sequence key={line.ar} from={shot.at + f(line.start)} durationInFrames={f(line.end - line.start)}>
+        <Sequence key={line.ar + line.start} from={shot.at + f(line.start)} durationInFrames={f(line.end - line.start)}>
           <Subtitle line={line} />
         </Sequence>
       )),
