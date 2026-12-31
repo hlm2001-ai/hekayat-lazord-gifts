@@ -79,18 +79,25 @@ const Effect: React.FC<{sfx: Sfx}> = ({sfx}) => {
   );
 };
 
-// Closing logo and handle, fading out of the portal light, with no music.
+// Closing logo, handle and the "to be continued" lines, fading out of the portal light, with no music.
 const Outro: React.FC = () => {
   const frame = useCurrentFrame();
   const show = interpolate(frame, [2, 12], [0, 1], clamp);
+  const later = (at: number) => interpolate(frame, [at, at + 10], [0, 1], clamp);
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <Img src={staticFile('end.png')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-      <AbsoluteFill style={{background: 'linear-gradient(rgba(6,8,24,0.72), rgba(6,8,24,0.5) 38%, rgba(6,8,24,0.12) 60%)', opacity: show}} />
+      <AbsoluteFill style={{background: 'linear-gradient(rgba(6,8,24,0.72), rgba(6,8,24,0.5) 38%, rgba(6,8,24,0.45) 75%, rgba(6,8,24,0.2))', opacity: show}} />
       <AbsoluteFill style={{background: '#fff7df', opacity: interpolate(frame, [0, 14], [1, 0], clamp)}} />
       <AbsoluteFill style={{alignItems: 'center', paddingTop: 330, opacity: show, translate: `0 ${(1 - show) * 18}px`, filter: 'drop-shadow(0 3px 18px rgba(4,6,20,0.8))'}}>
         <Img src={staticFile('logo.svg')} style={{width: 640}} />
         <div dir="ltr" style={{fontFamily: 'Montserrat, sans-serif', fontSize: 52, color: '#fff', marginTop: 26, letterSpacing: 1}}>@thehlmverse</div>
+      </AbsoluteFill>
+      <AbsoluteFill style={{alignItems: 'center', paddingTop: 850, color: '#fff', textAlign: 'center', textShadow: '0 0 8px rgba(8,4,14,0.9), 0 3px 26px rgba(8,4,14,0.95)'}}>
+        <div style={{fontFamily: 'Amiri, serif', fontSize: 190, lineHeight: 1.25, direction: 'rtl', opacity: later(14), translate: `0 ${(1 - later(14)) * 22}px`}}>يتبع…</div>
+        <div style={{fontFamily: 'Montserrat, sans-serif', fontSize: 50, letterSpacing: 2, marginTop: 62, opacity: later(20)}}>To be continued…</div>
+        <div style={{fontFamily: 'Amiri, serif', fontSize: 74, lineHeight: 1.4, marginTop: 60, direction: 'rtl', opacity: later(34)}}>تابعوني للجزء الثاني</div>
+        <div style={{fontFamily: 'Montserrat, sans-serif', fontSize: 40, opacity: later(34)}}>Follow for Part 2</div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
