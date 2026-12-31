@@ -2,18 +2,19 @@
  "shots": [
   {
    "id": "01",
-   "clip": "01",
+   "clip": "01c",
    "from": 0,
-   "dur": 4.6,
+   "dur": 5.0,
    "lines": [
     {
      "ar": "ثلاث حلقات وأنا أركض وأتصفّع، وحتى اسم ما عندي!",
      "en": "Three episodes of running and getting slapped, and I don't even have a name!",
      "start": 0.1,
-     "end": 4.6
+     "end": 4.95
     }
    ],
-   "fx": []
+   "fx": [],
+   "volume": 0.9
   },
   {
    "id": "03",
@@ -25,7 +26,7 @@
   },
   {
    "id": "02",
-   "clip": "02b",
+   "clip": "02c",
    "from": 0,
    "dur": 4.8,
    "lines": [
@@ -36,7 +37,8 @@
      "end": 4.65
     }
    ],
-   "fx": []
+   "fx": [],
+   "volume": 0.95
   },
   {
    "id": "04",
@@ -55,18 +57,19 @@
   },
   {
    "id": "05",
-   "clip": "05",
+   "clip": "05c",
    "from": 0,
-   "dur": 4.6,
+   "dur": 4.8,
    "lines": [
     {
      "ar": "اختاروا لنا أسماء حلوة، بس لا تفشلونا بليز.",
      "en": "Pick nice names for us, but please don't embarrass us.",
      "start": 0.1,
-     "end": 4.6
+     "end": 4.7
     }
    ],
-   "fx": []
+   "fx": [],
+   "volume": 0.9
   },
   {
    "id": "06",
@@ -121,18 +124,19 @@
   },
   {
    "id": "09",
-   "clip": "09",
+   "clip": "09c",
    "from": 0,
-   "dur": 3.3,
+   "dur": 3.55,
    "lines": [
     {
      "ar": "يلا، ننتظر اقتراحاتكم فالكومنتات.",
      "en": "Alright, we're waiting for your suggestions in the comments.",
      "start": 0.15,
-     "end": 3.3
+     "end": 3.5
     }
    ],
-   "fx": []
+   "fx": [],
+   "volume": 1
   },
   {
    "id": "10",
