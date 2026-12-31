@@ -4,7 +4,7 @@ import reel from './reel.json';
 
 loadFont();
 
-export const FPS = 30;
+export const FPS = 24;
 const f = (seconds: number) => Math.round(seconds * FPS);
 
 type Line = {ar: string; en: string; start: number; end: number};
@@ -40,8 +40,10 @@ const Subtitle: React.FC<{line: Line}> = ({line}) => {
           textAlign: 'center',
           textWrap: 'balance',
           padding: '26px 24px',
-          background: 'radial-gradient(closest-side, rgba(8,6,18,0.72), rgba(8,6,18,0.55) 65%, rgba(8,6,18,0))',
-          textShadow: '0 0 3px rgba(8,4,14,1), 0 0 6px rgba(8,4,14,1), 0 2px 10px rgba(8,4,14,1), 0 0 26px rgba(8,4,14,0.9)',
+          // Outline and soft shadow only: no dark box behind the words.
+          WebkitTextStroke: '7px rgba(24,10,22,0.92)',
+          paintOrder: 'stroke fill',
+          textShadow: '0 3px 10px rgba(8,4,14,0.75)',
         }}
       >
         <div style={{fontFamily: 'Amiri, serif', fontSize: 70, lineHeight: 1.38, direction: 'rtl'}}>{line.ar}</div>
@@ -116,13 +118,18 @@ const Outro: React.FC = () => {
   const show = interpolate(frame, [2, 12], [0, 1], clamp);
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <OffthreadVideo muted src={staticFile('clips/clip-01.mp4')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      <OffthreadVideo muted src={staticFile('clips/clip-v01.mp4')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       <AbsoluteFill style={{background: 'linear-gradient(rgba(20,8,30,0.05) 30%, rgba(20,8,30,0.68) 44%, rgba(20,8,30,0.68) 80%, rgba(20,8,30,0.35))', opacity: show}} />
       <AbsoluteFill style={{background: '#14081e', opacity: interpolate(frame, [0, 14], [1, 0], clamp)}} />
       <AbsoluteFill style={{alignItems: 'center', paddingTop: 760, opacity: show, translate: `0 ${(1 - show) * 18}px`, filter: 'drop-shadow(0 3px 18px rgba(4,6,20,0.8))'}}>
         <Img src={staticFile('logo.svg')} style={{width: 520}} />
         <div dir="ltr" style={{fontFamily: 'Montserrat, sans-serif', fontSize: 44, color: '#fff', marginTop: 20, letterSpacing: 1}}>@thehlmverse</div>
       </AbsoluteFill>
+      {/* Partner logos, untouched and equal in size, under the fixed logo and handle. */}
+      <div dir="ltr" style={{position: 'absolute', top: 1235, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 70, opacity: show, translate: `0 ${(1 - show) * 18}px`, filter: 'drop-shadow(0 3px 14px rgba(4,6,20,0.6))'}}>
+        <Img src={staticFile('partners/abaya.png')} style={{width: 210}} />
+        <Img src={staticFile('partners/tatoon.png')} style={{width: 210}} />
+      </div>
     </AbsoluteFill>
   );
 };
