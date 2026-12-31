@@ -79,25 +79,25 @@ const Effect: React.FC<{sfx: Sfx}> = ({sfx}) => {
   );
 };
 
-// Closing logo, handle and the "to be continued" lines, fading out of the portal light, with no music.
+// Closing logo, handle and the "to be continued" lines, fading out of the portal light over the Nizwa view, with no music.
 const Outro: React.FC = () => {
   const frame = useCurrentFrame();
   const show = interpolate(frame, [2, 12], [0, 1], clamp);
   const later = (at: number) => interpolate(frame, [at, at + 10], [0, 1], clamp);
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <Img src={staticFile('end.png')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-      <AbsoluteFill style={{background: 'linear-gradient(rgba(6,8,24,0.72), rgba(6,8,24,0.5) 38%, rgba(6,8,24,0.45) 75%, rgba(6,8,24,0.2))', opacity: show}} />
+      <OffthreadVideo muted src={staticFile('clips/clip-01.mp4')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(rgba(20,8,30,0.05) 30%, rgba(20,8,30,0.68) 44%, rgba(20,8,30,0.68) 80%, rgba(20,8,30,0.35))', opacity: show}} />
       <AbsoluteFill style={{background: '#fff7df', opacity: interpolate(frame, [0, 14], [1, 0], clamp)}} />
-      <AbsoluteFill style={{alignItems: 'center', paddingTop: 330, opacity: show, translate: `0 ${(1 - show) * 18}px`, filter: 'drop-shadow(0 3px 18px rgba(4,6,20,0.8))'}}>
-        <Img src={staticFile('logo.svg')} style={{width: 640}} />
-        <div dir="ltr" style={{fontFamily: 'Montserrat, sans-serif', fontSize: 52, color: '#fff', marginTop: 26, letterSpacing: 1}}>@thehlmverse</div>
+      <AbsoluteFill style={{alignItems: 'center', paddingTop: 760, opacity: show, translate: `0 ${(1 - show) * 18}px`, filter: 'drop-shadow(0 3px 18px rgba(4,6,20,0.8))'}}>
+        <Img src={staticFile('logo.svg')} style={{width: 520}} />
+        <div dir="ltr" style={{fontFamily: 'Montserrat, sans-serif', fontSize: 44, color: '#fff', marginTop: 20, letterSpacing: 1}}>@thehlmverse</div>
       </AbsoluteFill>
-      <AbsoluteFill style={{alignItems: 'center', paddingTop: 850, color: '#fff', textAlign: 'center', textShadow: '0 0 8px rgba(8,4,14,0.9), 0 3px 26px rgba(8,4,14,0.95)'}}>
-        <div style={{fontFamily: 'Amiri, serif', fontSize: 190, lineHeight: 1.25, direction: 'rtl', opacity: later(14), translate: `0 ${(1 - later(14)) * 22}px`}}>يتبع…</div>
-        <div style={{fontFamily: 'Montserrat, sans-serif', fontSize: 50, letterSpacing: 2, marginTop: 62, opacity: later(20)}}>To be continued…</div>
-        <div style={{fontFamily: 'Amiri, serif', fontSize: 74, lineHeight: 1.4, marginTop: 60, direction: 'rtl', opacity: later(34)}}>تابعوني للجزء الثاني</div>
-        <div style={{fontFamily: 'Montserrat, sans-serif', fontSize: 40, opacity: later(34)}}>Follow for Part 2</div>
+      <AbsoluteFill style={{alignItems: 'center', paddingTop: 1050, color: '#fff', textAlign: 'center', textShadow: '0 0 8px rgba(8,4,14,0.9), 0 3px 26px rgba(8,4,14,0.95)'}}>
+        <div style={{fontFamily: 'Amiri, serif', fontSize: 160, lineHeight: 1.25, direction: 'rtl', opacity: later(14), translate: `0 ${(1 - later(14)) * 22}px`}}>يتبع…</div>
+        <div style={{fontFamily: 'Montserrat, sans-serif', fontSize: 44, letterSpacing: 2, marginTop: 48, opacity: later(20)}}>To be continued…</div>
+        <div style={{fontFamily: 'Amiri, serif', fontSize: 70, lineHeight: 1.4, marginTop: 26, direction: 'rtl', opacity: later(34)}}>تابعوني للجزء الثاني</div>
+        <div style={{fontFamily: 'Montserrat, sans-serif', fontSize: 38, opacity: later(34)}}>Follow for Part 2</div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
