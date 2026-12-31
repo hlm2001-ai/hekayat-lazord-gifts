@@ -10,7 +10,7 @@
     {"id": "06", "clip": "v06", "from": 0, "dur": 3.9, "lines": [{"ar": "عادي تتخيلي، بس لا تتمني شي، ما ناقصين مغامرات!", "en": "Imagine it, just don't wish for it. We've had enough adventures!", "start": 0.05, "end": 3.7}], "silent": true},
     {"id": "07", "clip": "v07", "from": 0, "dur": 3.3, "silent": true, "lines": [{"ar": "أقولك، خلنا ندخل هالدكان!", "en": "Hey, let's go into this shop!", "start": 0.4, "end": 2.8}]},
     {"id": "08", "clip": "v08", "from": 0, "dur": 4, "silent": true, "lines": [{"ar": "الله! شوف هالحلاوات، ذكرتني بأيام أول!", "en": "Wow! Look at these sweets! They take me right back!", "start": 0, "end": 3.95}]},
-    {"id": "09", "clip": "v09", "from": 0, "dur": 3, "lines": [{"ar": "والله كأننا رجعنا صغار.", "en": "It's like we're kids again.", "start": 0.45, "end": 2.9}], "silent": true},
+    {"id": "09", "clip": "v09", "from": 0, "dur": 3, "lines": [{"ar": "والله كأننا رجعنا صغار.", "en": "It's like we're kids again.", "start": 0.45, "end": 2.65}], "silent": true},
     {"id": "10", "clip": "v10", "from": 1.0, "dur": 3.0, "lines": [{"ar": "الله! تتذكر هذي؟ أيام العيد كنا وايد نستمتع بها!", "en": "No way! Remember these? We had so much fun with them at Eid!", "start": -0.3, "end": 3.42}], "silent": true},
     {"id": "10b", "clip": "v10b", "from": 0, "dur": 3.5, "silent": true, "lines": [{"ar": "هيه، ونصدّع العالم بها!", "en": "Yeah, and gave everyone a headache!", "start": 0.55, "end": 3.45}]},
     {"id": "11", "clip": "v11", "from": 0, "dur": 2.9, "lines": [{"ar": "ايييه!! تأدبي!", "en": "Heyyy!! Behave yourself!", "start": 0.15, "end": 2.4}], "silent": true},
