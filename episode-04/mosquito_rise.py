@@ -1,7 +1,7 @@
 """Shot 09: the mosquito rises slowly from behind the husband, using a per-frame matte."""
 import subprocess, numpy as np, cv2, sys
 from concurrent.futures import ThreadPoolExecutor
-R='/home/user/hekayat-lazord-gifts/'; SRC=R+'ep4-reel/public/clips/clip-09c.mp4'; OUT=R+'ep4-reel/public/clips/clip-09d.mp4'
+R='/home/user/hekayat-lazord-gifts/'; SRC=R+'ep4-reel/public/clips/clip-09t.mp4'; OUT=R+'ep4-reel/public/clips/clip-09u.mp4'
 W,H,FPS=1080,1920,24; START=2.35; RISE=1.45
 raw=subprocess.run(f'ffmpeg -v error -i {SRC} -f rawvideo -pix_fmt bgr24 -'.split(),capture_output=True,check=True).stdout
 fr=np.frombuffer(raw,np.uint8).reshape(-1,H,W,3).copy()
