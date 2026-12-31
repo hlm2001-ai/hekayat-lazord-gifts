@@ -31,3 +31,5 @@ def make(src,ref,p1,p2,out,extra=''):
 cut=lambda p,a,b:load(R+p)[int(a*SR):int(b*SR)]
 if __name__=='__main__':
     make(R+'episode-04/clips/clip-10.mp4',cut('mosquito-reel/public/clips/clip-2b.mp4',.5,4),.55,.66,'mosquito-10.wav')
+    ref=np.concatenate([cut(f'farm-reel/public/audio/goat-{n}.wav',a,b) for n,a,b in(('05',.6,2.7),('08',.2,4.7),('21',3.4,6.6))])
+    make(R+'episode-04/clips/clip-07b.mp4',ref,1,.93,'goat-07.wav')
