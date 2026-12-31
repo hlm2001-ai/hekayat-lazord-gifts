@@ -21,12 +21,12 @@ def fix17(v):  # passer-by in a modern green shirt becomes a white dishdasha
     out = []
     for f in v:
         h, s, val = [x.astype(int) for x in cv2.split(cv2.cvtColor(f, cv2.COLOR_BGR2HSV))]
-        m = ((h > 62) & (h < 118) & (s > 45) & (val > 60)).astype('uint8')
-        m[:285] = 0; m[640:] = 0; m[:, 560:] = 0
-        m = cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3))), cv2.MORPH_CLOSE, np.ones((7, 7)))
+        m = ((h > 48) & (h < 125) & (s > 16) & (val > 45)).astype('uint8')
+        m[:285] = 0; m[640:] = 0; m[:, 420:] = 0
+        m = cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3))), cv2.MORPH_CLOSE, np.ones((13, 13)))
         n, lab, st, _ = cv2.connectedComponentsWithStats(m)
         for i in range(1, n):
-            if st[i, 4] < 250: m[lab == i] = 0
+            if st[i, 4] < 400: m[lab == i] = 0
         g = np.clip(val * .55 + 105, 0, 225)[..., None]
         white = g * np.array([.93, .97, 1.])
         a = soft(cv2.dilate(m, np.ones((3, 3))), 1)
