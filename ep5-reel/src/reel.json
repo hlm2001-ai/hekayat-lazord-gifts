@@ -1,0 +1,370 @@
+{
+ "outro": 2,
+ "shots": [
+  {
+   "id": "01",
+   "clip": "01",
+   "from": 0.3,
+   "dur": 2.6,
+   "silent": true
+  },
+  {
+   "id": "02",
+   "clip": "02",
+   "from": 0,
+   "dur": 4,
+   "lines": [
+    {
+     "ar": "ياخي نزوى غير! كل زاوية فيها كأنها لوحة.",
+     "en": "Nizwa just hits different! Every corner looks like a painting.",
+     "start": 0.2,
+     "end": 3.9
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "clip": "03",
+   "from": 0,
+   "dur": 4,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "عيل وقفي، خليني أصورج فيها!",
+     "en": "Then stand right there, let me take your picture in it!",
+     "start": 0.1,
+     "end": 2.5
+    },
+    {
+     "ar": "أقولج، والله حلوة عباتج اليوم!",
+     "en": "Hey, your abaya looks gorgeous today!",
+     "start": 2.6,
+     "end": 5.95
+    }
+   ]
+  },
+  {
+   "id": "04a",
+   "clip": "04s",
+   "from": 0,
+   "dur": 2,
+   "silent": true
+  },
+  {
+   "id": "04",
+   "clip": "04",
+   "from": 0.75,
+   "dur": 4,
+   "lines": [
+    {
+     "ar": "من ذوقك، عاد اخترتها حق هالطلعة قلت بكشخ لنزوى.",
+     "en": "It's your taste! I picked it to dress up for Nizwa.",
+     "start": 0.03,
+     "end": 3.8
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "clip": "05",
+   "from": 0,
+   "dur": 4.5,
+   "volume": 0.6,
+   "lines": [
+    {
+     "ar": "من كثر ما المكان حلو، خاطري أعرف كيف كانت نزوى أيام أول.",
+     "en": "It's so lovely, I wish I knew what Nizwa was like back then.",
+     "start": 0.1,
+     "end": 4.3
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "clip": "06",
+   "from": 0,
+   "dur": 3.9,
+   "lines": [
+    {
+     "ar": "عادي تتخيلي، بس لا تتمني شي، ما ناقصين مغامرات!",
+     "en": "Imagine it, just don't wish for it. We've had enough adventures!",
+     "start": 0.05,
+     "end": 3.7
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "clip": "07",
+   "from": 0,
+   "dur": 3.3,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "أقولك، خلنا ندخل هالدكان!",
+     "en": "Hey, let's go into this shop!",
+     "start": 0.4,
+     "end": 2.8
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "clip": "08",
+   "from": 0,
+   "dur": 4,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "الله! شوف هالحلاوات، ذكرتني بأيام أول!",
+     "en": "Wow! Look at these sweets! They take me right back!",
+     "start": 0,
+     "end": 3.95
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "clip": "09",
+   "from": 0,
+   "dur": 3,
+   "lines": [
+    {
+     "ar": "والله كأننا رجعنا صغار.",
+     "en": "It's like we're kids again.",
+     "start": 0.45,
+     "end": 2.9
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "clip": "10",
+   "from": 0,
+   "dur": 3.75,
+   "lines": [
+    {
+     "ar": "الله! تتذكر هذي؟ أيام العيد كنا وايد نستمتع بها!",
+     "en": "No way! Remember these? We had so much fun with them at Eid!",
+     "start": 0,
+     "end": 3.72
+    }
+   ]
+  },
+  {
+   "id": "10b",
+   "clip": "10",
+   "from": 0.6,
+   "dur": 3.2,
+   "silent": true,
+   "zoom": [
+    1.9,
+    2.1
+   ],
+   "origin": "50% 78%",
+   "lines": [
+    {
+     "ar": "هيه، ونصدّع العالم بها!",
+     "en": "Yeah, and gave everyone a headache!",
+     "start": 0.3,
+     "end": 3.15
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "clip": "11",
+   "from": 0,
+   "dur": 2.9,
+   "fx": [
+    "hit"
+   ],
+   "lines": [
+    {
+     "ar": "ايييه!! تأدبي!",
+     "en": "Heyyy!! Behave yourself!",
+     "start": 0.15,
+     "end": 2.4
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "clip": "12",
+   "from": 0,
+   "dur": 6,
+   "lines": [
+    {
+     "ar": "لحظة… مادري ليش، بس أحس بشي غريب.",
+     "en": "Wait… I don't know why, but something feels off.",
+     "start": 0.05,
+     "end": 2.5
+    },
+    {
+     "ar": "لا يكون خفت من الشلق؟",
+     "en": "Don't tell me the firecrackers scared you?",
+     "start": 2.55,
+     "end": 4.55
+    },
+    {
+     "ar": "لا، شوفي الطوي!",
+     "en": "No, look at the well!",
+     "start": 4.6,
+     "end": 5.95
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "clip": "13",
+   "from": 0,
+   "dur": 2.5,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "هذا قبل كان يسوي كذا؟",
+     "en": "Did it always do that?",
+     "start": 0.1,
+     "end": 2.4
+    }
+   ]
+  },
+  {
+   "id": "13b",
+   "clip": "13",
+   "from": 2.5,
+   "dur": 2.4,
+   "silent": true,
+   "zoom": [
+    2,
+    2.3
+   ],
+   "origin": "50% 90%",
+   "fx": [
+    "build"
+   ],
+   "lines": [
+    {
+     "ar": "أكيد لا! تعالي بعيد!",
+     "en": "Of course not! Get away from it!",
+     "start": 0,
+     "end": 2.35
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "clip": "14",
+   "from": 0,
+   "dur": 4,
+   "fx": [
+    "glow"
+   ],
+   "lines": [
+    {
+     "ar": "يوووووه! لاااا ما ناقص.",
+     "en": "Aaaah! Nooo, I don't need this!",
+     "start": 0.1,
+     "end": 3.8
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "src": "audio/steps.mp3",
+   "shot": "01",
+   "at": 0,
+   "dur": 4,
+   "volume": 0.5
+  },
+  {
+   "src": "audio/h03.wav",
+   "shot": "03",
+   "at": 0.05,
+   "dur": 2.5,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/click.mp3",
+   "shot": "03",
+   "at": 2.4,
+   "dur": 1,
+   "volume": 2,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/h04.wav",
+   "shot": "03",
+   "at": 2.55,
+   "dur": 3.45,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/steps.mp3",
+   "shot": "07",
+   "at": 0,
+   "dur": 3.2,
+   "volume": 0.5
+  },
+  {
+   "src": "audio/w07.wav",
+   "shot": "07",
+   "at": 0.35,
+   "dur": 2.3,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/w08.wav",
+   "shot": "08",
+   "at": -0.35,
+   "dur": 4.4,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/h10.wav",
+   "shot": "10",
+   "at": 3.75,
+   "dur": 3.35,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/pop.mp3",
+   "shot": "11",
+   "at": -0.2,
+   "dur": 0.9,
+   "volume": 0.8,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/w13.wav",
+   "shot": "13",
+   "at": 0.1,
+   "dur": 2.27,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/h13.wav",
+   "shot": "13b",
+   "at": 0,
+   "dur": 2.29,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/vortex.mp3",
+   "shot": "13b",
+   "at": -0.3,
+   "dur": 6.5,
+   "trim": 0.7,
+   "volume": 2.2,
+   "fade": 0.5
+  }
+ ]
+}
