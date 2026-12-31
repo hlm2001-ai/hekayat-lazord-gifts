@@ -8,7 +8,7 @@ export const FPS = 30;
 const f = (seconds: number) => Math.round(seconds * FPS);
 
 type Line = {ar: string; en: string; start: number; end: number};
-type Shot = {id: string; clip: string; from: number; dur: number; volume?: number; silent?: boolean; fx?: string[]; zoom?: number[]; origin?: string; image?: string; card?: boolean; lines?: Line[]};
+type Shot = {id: string; clip: string; from: number; dur: number; volume?: number; silent?: boolean; fx?: string[]; zoom?: number[]; origin?: string; image?: string; card?: string; lines?: Line[]};
 type Sfx = {src: string; shot: string; at: number; dur: number; trim?: number; volume: number; fade?: number};
 
 let cursor = 0;
@@ -53,16 +53,16 @@ const Subtitle: React.FC<{line: Line}> = ({line}) => {
 
 const edge = (frames: number) => (x: number) => interpolate(x, [0, 2, frames - 2, frames], [0, 1, 1, 0], clamp);
 
-// The only title in the episode: where and when they have landed.
-const Card: React.FC = () => {
+// Title over the opening view and over the 1980 landing: where and when.
+const Card: React.FC<{year: string}> = ({year}) => {
   const frame = useCurrentFrame();
   const show = (at: number) => interpolate(frame, [at, at + 12], [0, 1], clamp);
   const line = (at: number) => ({opacity: show(at), translate: `0 ${(1 - show(at)) * 20}px`});
   return (
     <AbsoluteFill style={{alignItems: 'center', paddingTop: 330, color: '#fff', textAlign: 'center', textShadow: '0 2px 6px rgba(20,8,20,0.75), 0 4px 34px rgba(20,8,20,0.85)'}}>
-      <div style={{...line(14), fontFamily: 'Montserrat, sans-serif', fontSize: 58, letterSpacing: 12}}>NIZWA, OMAN</div>
-      <div style={{...line(22), fontFamily: 'Montserrat, sans-serif', fontSize: 230, lineHeight: 1.08, letterSpacing: 6}}>1980</div>
-      <div style={{...line(30), fontFamily: 'Amiri, serif', fontSize: 92, lineHeight: 1.4, direction: 'rtl'}}>نزوى، عُمان</div>
+      <div style={{...line(6), fontFamily: 'Montserrat, sans-serif', fontSize: 58, letterSpacing: 12}}>NIZWA, OMAN</div>
+      <div style={{...line(12), fontFamily: 'Montserrat, sans-serif', fontSize: 230, lineHeight: 1.08, letterSpacing: 6}}>{year}</div>
+      <div style={{...line(18), fontFamily: 'Amiri, serif', fontSize: 92, lineHeight: 1.4, direction: 'rtl'}}>نزوى، عُمان</div>
     </AbsoluteFill>
   );
 };
@@ -91,7 +91,7 @@ const Clip: React.FC<{shot: Shot & {frames: number}}> = ({shot}) => {
           style={style}
         />
       )}
-      {shot.card ? <Card /> : null}
+      {shot.card ? <Card year={shot.card} /> : null}
       {fx.includes('dawn') ? <AbsoluteFill style={{background: '#fff7df', opacity: interpolate(frame, [0, 16], [1, 0], clamp)}} /> : null}
       {fx.includes('dark') ? <AbsoluteFill style={{background: '#14081e', opacity: interpolate(frame, [shot.frames - 12, shot.frames - 1], [0, 1], clamp)}} /> : null}
       {fx.includes('glow') ? <AbsoluteFill style={{background: '#fff7df', opacity: interpolate(frame, [shot.frames - 14, shot.frames - 1], [0, 1], clamp)}} /> : null}

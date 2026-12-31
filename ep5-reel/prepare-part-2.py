@@ -3,6 +3,7 @@ Usage: python3 prepare-part-2.py [segment names]"""
 import subprocess, sys, os
 from concurrent.futures import ThreadPoolExecutor
 import cv2, numpy as np
+from fix14 import fix14
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = f'{HERE}/../episode-05/clips', f'{HERE}/public/clips'
 W, H = 704, 1248
@@ -76,12 +77,22 @@ def fix19(v):  # she faces the screen, so the side we see becomes the back of th
         cv2.circle(big, q(16.6, 10.5), int(1.1 * S), (205, 225, 235), -1, cv2.LINE_AA)
         f = f.copy(); f[y0:y0 + 160, x0:x0 + 170] = cv2.resize(big, (170, 160), interpolation=cv2.INTER_AREA); out.append(f)
     return out
-FIX = {'16': fix16, '19': fix19, '17': fix17, '23': fix23}
+def panel(i):  # clip-faces holds three close-ups side by side
+    c = cv2.VideoCapture(f'{SRC}/clip-faces.mp4'); out = []
+    while True:
+        ok, f = c.read()
+        if not ok: return out
+        x = round(i * 418.6) + 8
+        out.append(cv2.resize(f[:, x:x + 396], (W, H), interpolation=cv2.INTER_LANCZOS4))
+FIX = {'14': fix14, '16': fix16, '19': fix19, '17': fix17, '23': fix23}
 
 # name: clip, [(start, end), …] (reversed when end < start), length on screen, crop centre x, y and zoom
 SEG = {
- '16a': ('16', [(0, 2.05)], 2.35, 0, 0, 1),
- '16b': ('16', [(1.5, 3.55)], 3.25, 530, 610, 1.85),
+ '08w': ('08', [(0, .42)], .9, 0, 0, 1),
+ '08c': ('face0', [(2.2, 5.0)], 3.1, 0, 0, 1),
+ '14n': ('14', [(0, 4)], 4.0, 0, 0, 1),
+ '16a': ('16', [(0, 2.05)], 2.35, 235, 600, 1.9),
+ '16b': ('face1', [(0, 3.25)], 3.25, 0, 0, 1),
  '17a': ('17', [(0, 5.0)], 5.0, 0, 0, 1),
  '18a': ('18', [(0, 4.85)], 4.85, 0, 0, 1),
  '18b': ('18', [(4.45, 5.0)], 1.0, 390, 400, 1.35),
@@ -91,12 +102,12 @@ SEG = {
  '19d': ('19', [(4.95, 7.0)], 3.15, 330, 470, 1.6),
  '21a': ('21', [(0, 5.0)], 5.1, 0, 0, 1),
  '22a': ('22', [(0, 1.7)], 2.3, 0, 0, 1),
- '22b': ('22', [(1.65, 3.1)], 3.0, 215, 500, 1.85),
+ '22b': ('22', [(1.8, 3.1)], 3.0, 215, 500, 1.85),
  '22c': ('22', [(4.3, 6.0)], 2.8, 0, 0, 1),
  '22r': ('14', [(3.95, 2.6)], 1.2, 0, 0, 1),
  '23a': ('23', [(0, 1.6)], 2.3, 0, 0, 1),
- '23b': ('23', [(1.2, 2.7)], 2.2, 210, 330, 2.0),
- '23c': ('23', [(2.6, 6.0)], 5.1, 300, 420, 1.35),
+ '23b': ('23', [(.7, 1.75)], 2.2, 435, 360, 1.9),
+ '23c': ('face2', [(0, 5.0)], 5.1, 0, 0, 1),
  '24a': ('24', [(0, 1.7)], 3.2, 0, 0, 1),
 }
 cache = {}
@@ -122,5 +133,9 @@ def make(name):
 if __name__ == '__main__':
     names = sys.argv[1:] or list(SEG)
     for c in {SEG[n][0] for n in names}:
-        v = load(c); cache[c] = FIX.get(c, lambda x: x)(v)
+        cache[c] = panel(int(c[4])) if c.startswith('face') else FIX.get(c, lambda x: x)(load(c))
     with ThreadPoolExecutor(4) as ex: print(*ex.map(make, names))
+    if '14n' in names:  # keep the clip's own sound
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{OUT}/clip-14n.mp4', '-i', f'{SRC}/clip-14.mp4', '-map', '0:v', '-map', '1:a?', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', f'{OUT}/t.mp4'], check=True); os.replace(f'{OUT}/t.mp4', f'{OUT}/clip-14n.mp4')
+    if '08c' in names:  # the shop, then her face
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{OUT}/clip-08w.mp4', '-i', f'{OUT}/clip-08c.mp4', '-filter_complex', '[0:v][1:v]concat=n=2:v=1', '-c:v', 'libx264', '-crf', '12', '-g', '12', '-colorspace', 'bt709', f'{OUT}/clip-08n.mp4'], check=True)

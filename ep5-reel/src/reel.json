@@ -6,7 +6,8 @@
    "clip": "01",
    "from": 0.3,
    "dur": 2.6,
-   "silent": true
+   "silent": true,
+   "card": "2027"
   },
   {
    "id": "02",
@@ -110,7 +111,7 @@
   },
   {
    "id": "08",
-   "clip": "08",
+   "clip": "08n",
    "from": 0,
    "dur": 4,
    "silent": true,
@@ -249,7 +250,7 @@
   },
   {
    "id": "14",
-   "clip": "14",
+   "clip": "14n",
    "from": 0,
    "dur": 4,
    "fx": [
@@ -279,7 +280,7 @@
     1.24
    ],
    "origin": "62% 48%",
-   "card": true
+   "card": "1980"
   },
   {
    "id": "16a",
