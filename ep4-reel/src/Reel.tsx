@@ -34,13 +34,13 @@ const Subtitle: React.FC<{line: Line}> = ({line}) => {
           color: '#fff',
           textAlign: 'center',
           textWrap: 'balance',
-          padding: '26px 60px',
+          padding: '26px 24px',
           background: 'radial-gradient(closest-side, rgba(8,6,18,0.72), rgba(8,6,18,0.55) 65%, rgba(8,6,18,0))',
           textShadow: '0 0 3px rgba(8,4,14,1), 0 0 6px rgba(8,4,14,1), 0 2px 10px rgba(8,4,14,1), 0 0 26px rgba(8,4,14,0.9)',
         }}
       >
         <div style={{fontFamily: 'Amiri, serif', fontSize: 70, lineHeight: 1.38, direction: 'rtl'}}>{line.ar}</div>
-        <div style={{fontFamily: 'Montserrat, sans-serif', fontSize: 45, fontWeight: 600, lineHeight: 1.3, direction: 'ltr'}}>{line.en}</div>
+        <div style={{fontFamily: 'Montserrat, sans-serif', fontSize: 43, fontWeight: 600, lineHeight: 1.3, direction: 'ltr'}}>{line.en}</div>
       </div>
     </AbsoluteFill>
   );
