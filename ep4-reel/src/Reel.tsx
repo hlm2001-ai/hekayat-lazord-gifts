@@ -63,7 +63,7 @@ const Clip: React.FC<{shot: Shot & {frames: number}}> = ({shot}) => {
   return (
     <AbsoluteFill style={{translate: `0 ${down}px`}}>
       {/* The top of the sky, mirrored and stretched, fills the strip above the tilted picture. */}
-      {down > 0 ? <OffthreadVideo muted src={src} trimBefore={f(shot.from)} playbackRate={shot.rate ?? 1} style={{position: 'absolute', top: 1, width: '100%', height: '100%', objectFit: 'cover', transformOrigin: 'top', transform: 'scaleY(-4.4)'}} /> : null}
+      {down > 0 ? <OffthreadVideo muted src={src} trimBefore={f(shot.from)} playbackRate={shot.rate ?? 1} style={{position: 'absolute', top: 1, width: '100%', height: '100%', objectFit: 'cover', transformOrigin: 'top', transform: 'scaleY(-6.4)'}} /> : null}
       <OffthreadVideo
         src={src}
         trimBefore={f(shot.from)}
@@ -79,6 +79,8 @@ const Clip: React.FC<{shot: Shot & {frames: number}}> = ({shot}) => {
 
 // Memories play inside a thought cloud above the speaker's head.
 const PUFFS = [[190, 330, 150], [250, 190, 140], [430, 150, 145], [620, 160, 150], [770, 220, 135], [810, 350, 140], [660, 425, 135], [480, 440, 140], [310, 425, 135], [500, 290, 230], [330, 300, 180], [680, 300, 180]];
+// Soft-edged cloud used as a mask, so the memory melts into the night around it.
+const MIST = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600"><filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="34"/></filter><g filter="url(#b)">${PUFFS.map(([x, y, r]) => `<circle cx="${500 + (x - 500) * 0.93}" cy="${300 + (y - 300) * 0.9}" r="${r * 0.8}"/>`).join('')}</g></svg>`)}")`;
 const thinking = (shot: {inserts?: Insert[]}) => {
   const list = shot.inserts ?? [];
   return list.length ? [f(list[0].at), f(list[list.length - 1].at + list[list.length - 1].dur)] : [1e6, 2e6];
@@ -92,19 +94,11 @@ const Memory: React.FC<{cuts: Insert[]}> = ({cuts}) => {
   const frame = useCurrentFrame();
   const start = f(cuts[0].at);
   const n = f(cuts[cuts.length - 1].at + cuts[cuts.length - 1].dur) - start;
-  const pop = (wait: number) => interpolate(frame, [wait, wait + 6, wait + 9], [0, 1.05, 1], clamp) * interpolate(frame, [n - 6, n], [1, 0], clamp);
-  const cloud = (grow: number, fill: string) => PUFFS.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r + grow} fill={fill} />);
   return (
-    <AbsoluteFill style={{filter: 'drop-shadow(0 6px 22px rgba(8,4,24,0.55))'}}>
-      {[[655, 742, 17, 0], [705, 690, 27, 2]].map(([x, y, r, wait]) => (
-        <div key={x} style={{position: 'absolute', left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: '50%', background: '#fff8ea', scale: String(pop(wait))}} />
-      ))}
-      <div style={{position: 'absolute', left: 40, top: 62 + 5 * Math.sin(frame / 9), width: 1000, height: 600, transformOrigin: '65% 100%', scale: String(pop(3))}}>
-        <svg viewBox="0 0 1000 600" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
-          <defs><clipPath id="cloud">{cloud(0, '#000')}</clipPath></defs>
-          {cloud(13, '#fff8ea')}
-        </svg>
-        <div style={{position: 'absolute', inset: 0, clipPath: 'url(#cloud)'}}>
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: 40, top: 62 + 5 * Math.sin(frame / 9), width: 1000, height: 600, transformOrigin: '65% 100%', opacity: interpolate(frame, [2, 11, n - 9, n], [0, 1, 1, 0], clamp), scale: String(interpolate(frame, [2, 12], [0.85, 1], clamp))}}>
+        <div style={{position: 'absolute', inset: '-45px -30px', background: 'rgba(214,226,255,0.24)', maskImage: MIST, WebkitMaskImage: MIST, maskSize: '100% 100%'}} />
+        <div style={{position: 'absolute', inset: 0, opacity: 0.78, maskImage: MIST, WebkitMaskImage: MIST, maskSize: '100% 100%'}}>
           {cuts.map((c, i) => {
             const at = f(c.at) - start;
             const len = f(c.at + c.dur) - f(c.at) + (i < cuts.length - 1 ? 4 : 0);
@@ -115,7 +109,6 @@ const Memory: React.FC<{cuts: Insert[]}> = ({cuts}) => {
               </Sequence>
             );
           })}
-          <AbsoluteFill style={{background: 'radial-gradient(closest-side, rgba(255,240,205,0) 62%, rgba(255,240,205,0.5))'}} />
         </div>
       </div>
     </AbsoluteFill>
