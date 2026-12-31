@@ -1,5 +1,5 @@
 {
- "outro": 3.5,
+ "outro": 2.6,
  "shots": [
   {
    "id": "01",
@@ -263,6 +263,334 @@
      "end": 3.8
     }
    ]
+  },
+  {
+   "id": "15",
+   "clip": "15",
+   "from": 0,
+   "dur": 3.8,
+   "silent": true,
+   "image": "scene-15.jpg",
+   "fx": [
+    "dawn"
+   ],
+   "zoom": [
+    1.02,
+    1.24
+   ],
+   "origin": "62% 48%",
+   "card": true
+  },
+  {
+   "id": "16a",
+   "clip": "16a",
+   "from": 0,
+   "dur": 2.35,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "حتى ماشي شبكة!",
+     "en": "There isn't even a signal!",
+     "start": 0.05,
+     "end": 2.3
+    }
+   ]
+  },
+  {
+   "id": "16b",
+   "clip": "16b",
+   "from": 0,
+   "dur": 3.25,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "انسى الشبكة، شوف المكان!",
+     "en": "Forget the signal, look at this place!",
+     "start": 0.05,
+     "end": 3.2
+    }
+   ]
+  },
+  {
+   "id": "17a",
+   "clip": "17a",
+   "from": 0,
+   "dur": 5.0,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "عباية بنفسجية؟!",
+     "en": "A purple abaya?!",
+     "start": 0.05,
+     "end": 1.5
+    },
+    {
+     "ar": "من وين خذيتي هالعباية؟",
+     "en": "Where did you get this abaya?",
+     "start": 1.55,
+     "end": 3.7
+    },
+    {
+     "ar": "من الإنستغرام.",
+     "en": "From Instagram.",
+     "start": 3.75,
+     "end": 4.97
+    }
+   ]
+  },
+  {
+   "id": "18a",
+   "clip": "18a",
+   "from": 0,
+   "dur": 4.85,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "هذا دكان فنزوى؟",
+     "en": "Is that a shop in Nizwa?",
+     "start": 0.05,
+     "end": 1.85
+    },
+    {
+     "ar": "وين أونلاين؟ صوب مسقط؟",
+     "en": "Where is Online? Over by Muscat?",
+     "start": 1.92,
+     "end": 4.8
+    }
+   ]
+  },
+  {
+   "id": "18b",
+   "clip": "18b",
+   "from": 0,
+   "dur": 1.0,
+   "silent": true
+  },
+  {
+   "id": "19a",
+   "clip": "19a",
+   "from": 0,
+   "dur": 3.15,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "الله يعينج، عاد شرحي من البداية.",
+     "en": "Good luck. Now explain it from the very beginning.",
+     "start": 0.05,
+     "end": 3.1
+    }
+   ]
+  },
+  {
+   "id": "19b",
+   "clip": "19b",
+   "from": 0,
+   "dur": 3.95,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "يعني تطلبها من التلفون وتوصل لين البيت.",
+     "en": "You order it on the phone and it comes to your house.",
+     "start": 0.05,
+     "end": 3.9
+    }
+   ]
+  },
+  {
+   "id": "19c",
+   "clip": "19c",
+   "from": 0,
+   "dur": 2.5,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "حتى الخياط يدخل فالتلفون؟!",
+     "en": "Even the tailor fits inside the phone?!",
+     "start": 0.05,
+     "end": 2.45
+    }
+   ]
+  },
+  {
+   "id": "19d",
+   "clip": "19d",
+   "from": 0,
+   "dur": 3.15,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "لا لا، لحظة برويكم الحساب.",
+     "en": "No, no, wait, I'll show you the account.",
+     "start": 0.05,
+     "end": 3.1
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "clip": "20",
+   "from": 0,
+   "dur": 3.95,
+   "volume": 1.25,
+   "lines": [
+    {
+     "ar": "إنتي فـ١٩٨٠، حمدي ربج تلفونج بعده يشتغل!",
+     "en": "You're in 1980! Be thankful your phone still works!",
+     "start": 0.05,
+     "end": 3.6
+    }
+   ]
+  },
+  {
+   "id": "21a",
+   "clip": "21a",
+   "from": 0,
+   "dur": 5.1,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "وش هذي؟",
+     "en": "What is this?",
+     "start": 0.1,
+     "end": 2.5
+    },
+    {
+     "ar": "عمي ما عندك جهاز دفع؟",
+     "en": "Uncle, don't you have a card machine?",
+     "start": 2.6,
+     "end": 5.05
+    }
+   ]
+  },
+  {
+   "id": "22a",
+   "clip": "22a",
+   "from": 0,
+   "dur": 2.3,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "بسرعة! حصلت طريقة نرجع!",
+     "en": "Hurry! I found a way back!",
+     "start": 0.05,
+     "end": 2.25
+    }
+   ]
+  },
+  {
+   "id": "22b",
+   "clip": "22b",
+   "from": 0,
+   "dur": 3.0,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "لحظة! بعدني ما اخترت الفضّة!",
+     "en": "Wait! I haven't picked my silver yet!",
+     "start": 0.02,
+     "end": 2.95
+    }
+   ]
+  },
+  {
+   "id": "22c",
+   "clip": "22c",
+   "from": 0,
+   "dur": 2.8,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "بتختاريها ف ٢٠٢٧! يلا!",
+     "en": "Pick it in 2027! Let's go!",
+     "start": 0.02,
+     "end": 2.75
+    }
+   ]
+  },
+  {
+   "id": "22r",
+   "clip": "22r",
+   "from": 0,
+   "dur": 1.2,
+   "silent": true,
+   "fx": [
+    "dawn",
+    "glow"
+   ]
+  },
+  {
+   "id": "23a",
+   "clip": "23a",
+   "from": 0,
+   "dur": 2.3,
+   "silent": true,
+   "fx": [
+    "dawn"
+   ],
+   "lines": [
+    {
+     "ar": "الحمد لله! من اليوم ما أقرب صوب أي طوي.",
+     "en": "Thank God! From today I'm never going near a well.",
+     "start": 0.3,
+     "end": 2.3
+    }
+   ]
+  },
+  {
+   "id": "23b",
+   "clip": "23b",
+   "from": 0,
+   "dur": 2.2,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "الحمد لله! من اليوم ما أقرب صوب أي طوي.",
+     "en": "Thank God! From today I'm never going near a well.",
+     "start": 0,
+     "end": 2.1
+    }
+   ]
+  },
+  {
+   "id": "23c",
+   "clip": "23c",
+   "from": 0,
+   "dur": 5.1,
+   "silent": true,
+   "lines": [
+    {
+     "ar": "أقولك… شرايك نرجع مرة ثانية؟",
+     "en": "Hey… how about we go back again?",
+     "start": 0.02,
+     "end": 2.85
+    },
+    {
+     "ar": "يمكن الذهب أرخص.",
+     "en": "Maybe the gold is cheaper.",
+     "start": 2.9,
+     "end": 5.05
+    }
+   ]
+  },
+  {
+   "id": "24a",
+   "clip": "24a",
+   "from": 0,
+   "dur": 3.2,
+   "silent": true,
+   "fx": [
+    "pullout",
+    "dark"
+   ],
+   "origin": "55% 19%",
+   "lines": [
+    {
+     "ar": "لاااااااااااااااا!",
+     "en": "Nooooooooooo!",
+     "start": 0.05,
+     "end": 2.9
+    }
+   ]
   }
  ],
  "sfx": [
@@ -360,6 +688,174 @@
    "trim": 0.7,
    "volume": 2.2,
    "fade": 0.5
+  },
+  {
+   "src": "audio/h16.wav",
+   "shot": "16a",
+   "at": 0.05,
+   "dur": 2.25,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/w16.wav",
+   "shot": "16b",
+   "at": 0.05,
+   "dur": 3.15,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/a17.wav",
+   "shot": "17a",
+   "at": 0.05,
+   "dur": 1.45,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/b17.wav",
+   "shot": "17a",
+   "at": 1.5,
+   "dur": 2.3,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/w17.wav",
+   "shot": "17a",
+   "at": 3.72,
+   "dur": 1.27,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/a18.wav",
+   "shot": "18a",
+   "at": 0,
+   "dur": 1.9,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/h19a.wav",
+   "shot": "19a",
+   "at": 0.05,
+   "dur": 3.05,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/h19b.wav",
+   "shot": "19b",
+   "at": -0.05,
+   "dur": 4.0,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/a19.wav",
+   "shot": "19c",
+   "at": 0.05,
+   "dur": 2.4,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/w19.wav",
+   "shot": "19d",
+   "at": 0.05,
+   "dur": 3.1,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/m21.wav",
+   "shot": "21a",
+   "at": 0,
+   "dur": 2.7,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/h21.wav",
+   "shot": "21a",
+   "at": 2.52,
+   "dur": 2.55,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/h22a.wav",
+   "shot": "22a",
+   "at": 0.05,
+   "dur": 2.23,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/w22.wav",
+   "shot": "22b",
+   "at": 0,
+   "dur": 3.0,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/h22b.wav",
+   "shot": "22c",
+   "at": 0,
+   "dur": 2.85,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/h23.wav",
+   "shot": "23a",
+   "at": 0.05,
+   "dur": 4.45,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/w23.wav",
+   "shot": "23c",
+   "at": 0.02,
+   "dur": 5.05,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/h24.wav",
+   "shot": "24a",
+   "at": 0.02,
+   "dur": 3.6,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/b18.wav",
+   "shot": "18a",
+   "at": 1.9,
+   "dur": 2.9,
+   "volume": 1,
+   "fade": 0.01
+  },
+  {
+   "src": "audio/vortex.mp3",
+   "shot": "22c",
+   "at": 2.4,
+   "dur": 2.4,
+   "trim": 2.2,
+   "volume": 1.6,
+   "fade": 0.3
+  },
+  {
+   "src": "audio/steps.mp3",
+   "shot": "22a",
+   "at": 0,
+   "dur": 2.3,
+   "volume": 0.5
   }
  ]
 }

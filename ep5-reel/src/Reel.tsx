@@ -8,7 +8,7 @@ export const FPS = 30;
 const f = (seconds: number) => Math.round(seconds * FPS);
 
 type Line = {ar: string; en: string; start: number; end: number};
-type Shot = {id: string; clip: string; from: number; dur: number; volume?: number; silent?: boolean; fx?: string[]; zoom?: number[]; origin?: string; lines?: Line[]};
+type Shot = {id: string; clip: string; from: number; dur: number; volume?: number; silent?: boolean; fx?: string[]; zoom?: number[]; origin?: string; image?: string; card?: boolean; lines?: Line[]};
 type Sfx = {src: string; shot: string; at: number; dur: number; trim?: number; volume: number; fade?: number};
 
 let cursor = 0;
@@ -20,6 +20,12 @@ const shots = (reel.shots as Shot[]).map((shot) => {
 const OUTRO_AT = cursor;
 export const TOTAL_FRAMES = cursor + f(reel.outro);
 const startOf = (id: string) => shots.find((s) => s.id === id)!.at;
+// Present-day Nizwa, the 1980 market, and the present again.
+const AMBIENCE: [string, number, number, number][] = [
+  ['audio/amb.mp3', 0, startOf('15'), 1],
+  ['audio/amb80.mp3', startOf('15'), startOf('22r'), 0.8],
+  ['audio/amb.mp3', startOf('23a'), TOTAL_FRAMES, 1],
+];
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 const Subtitle: React.FC<{line: Line}> = ({line}) => {
@@ -47,6 +53,20 @@ const Subtitle: React.FC<{line: Line}> = ({line}) => {
 
 const edge = (frames: number) => (x: number) => interpolate(x, [0, 2, frames - 2, frames], [0, 1, 1, 0], clamp);
 
+// The only title in the episode: where and when they have landed.
+const Card: React.FC = () => {
+  const frame = useCurrentFrame();
+  const show = (at: number) => interpolate(frame, [at, at + 12], [0, 1], clamp);
+  const line = (at: number) => ({opacity: show(at), translate: `0 ${(1 - show(at)) * 20}px`});
+  return (
+    <AbsoluteFill style={{alignItems: 'center', paddingTop: 330, color: '#fff', textAlign: 'center', textShadow: '0 2px 6px rgba(20,8,20,0.75), 0 4px 34px rgba(20,8,20,0.85)'}}>
+      <div style={{...line(14), fontFamily: 'Montserrat, sans-serif', fontSize: 58, letterSpacing: 12}}>NIZWA, OMAN</div>
+      <div style={{...line(22), fontFamily: 'Montserrat, sans-serif', fontSize: 230, lineHeight: 1.08, letterSpacing: 6}}>1980</div>
+      <div style={{...line(30), fontFamily: 'Amiri, serif', fontSize: 92, lineHeight: 1.4, direction: 'rtl'}}>نزوى، عُمان</div>
+    </AbsoluteFill>
+  );
+};
+
 const Clip: React.FC<{shot: Shot & {frames: number}}> = ({shot}) => {
   const frame = useCurrentFrame();
   const fx = shot.fx ?? [];
@@ -54,16 +74,26 @@ const Clip: React.FC<{shot: Shot & {frames: number}}> = ({shot}) => {
   const power = fx.includes('hit') ? interpolate(frame, [0, 10], [20, 0], clamp) : fx.includes('build') ? interpolate(frame, [0, shot.frames], [0, 9], clamp) : 0;
   const move = (k: string) => (random(`${k}${frame}`) - 0.5) * 2 * power;
   const [a, b] = shot.zoom ?? [1, 1];
-  const zoom = interpolate(frame, [0, shot.frames], [a, b], {...clamp, easing: Easing.inOut(Easing.quad)}) * (1 + power / 420);
+  const zoom = fx.includes('pullout')
+    ? interpolate(frame, [0, 24, 42], [2.7, 2.9, 1.04], {...clamp, easing: Easing.inOut(Easing.cubic)})
+    : interpolate(frame, [0, shot.frames], [a, b], {...clamp, easing: Easing.inOut(Easing.quad)}) * (1 + power / 420);
+  const style = {width: '100%', height: '100%', objectFit: 'cover', transformOrigin: shot.origin ?? 'center', transform: `translate(${move('x')}px, ${move('y')}px) scale(${zoom})`} as const;
   return (
     <AbsoluteFill>
-      <OffthreadVideo
-        src={staticFile(`clips/clip-${shot.clip}.mp4`)}
-        trimBefore={f(shot.from)}
-        muted={Boolean(shot.silent)}
-        volume={(x) => (shot.volume ?? 1) * edge(shot.frames)(x)}
-        style={{width: '100%', height: '100%', objectFit: 'cover', transformOrigin: shot.origin ?? 'center', transform: `translate(${move('x')}px, ${move('y')}px) scale(${zoom})`}}
-      />
+      {shot.image ? (
+        <Img src={staticFile(shot.image)} style={style} />
+      ) : (
+        <OffthreadVideo
+          src={staticFile(`clips/clip-${shot.clip}.mp4`)}
+          trimBefore={f(shot.from)}
+          muted={Boolean(shot.silent)}
+          volume={(x) => (shot.volume ?? 1) * edge(shot.frames)(x)}
+          style={style}
+        />
+      )}
+      {shot.card ? <Card /> : null}
+      {fx.includes('dawn') ? <AbsoluteFill style={{background: '#fff7df', opacity: interpolate(frame, [0, 16], [1, 0], clamp)}} /> : null}
+      {fx.includes('dark') ? <AbsoluteFill style={{background: '#14081e', opacity: interpolate(frame, [shot.frames - 12, shot.frames - 1], [0, 1], clamp)}} /> : null}
       {fx.includes('glow') ? <AbsoluteFill style={{background: '#fff7df', opacity: interpolate(frame, [shot.frames - 14, shot.frames - 1], [0, 1], clamp)}} /> : null}
     </AbsoluteFill>
   );
@@ -79,25 +109,18 @@ const Effect: React.FC<{sfx: Sfx}> = ({sfx}) => {
   );
 };
 
-// Closing logo, handle and the "to be continued" lines, fading out of the portal light over the Nizwa view, with no music.
+// Closing logo and handle over the Nizwa view, with no music.
 const Outro: React.FC = () => {
   const frame = useCurrentFrame();
   const show = interpolate(frame, [2, 12], [0, 1], clamp);
-  const later = (at: number) => interpolate(frame, [at, at + 10], [0, 1], clamp);
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <OffthreadVideo muted src={staticFile('clips/clip-01.mp4')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       <AbsoluteFill style={{background: 'linear-gradient(rgba(20,8,30,0.05) 30%, rgba(20,8,30,0.68) 44%, rgba(20,8,30,0.68) 80%, rgba(20,8,30,0.35))', opacity: show}} />
-      <AbsoluteFill style={{background: '#fff7df', opacity: interpolate(frame, [0, 14], [1, 0], clamp)}} />
+      <AbsoluteFill style={{background: '#14081e', opacity: interpolate(frame, [0, 14], [1, 0], clamp)}} />
       <AbsoluteFill style={{alignItems: 'center', paddingTop: 760, opacity: show, translate: `0 ${(1 - show) * 18}px`, filter: 'drop-shadow(0 3px 18px rgba(4,6,20,0.8))'}}>
         <Img src={staticFile('logo.svg')} style={{width: 520}} />
         <div dir="ltr" style={{fontFamily: 'Montserrat, sans-serif', fontSize: 44, color: '#fff', marginTop: 20, letterSpacing: 1}}>@thehlmverse</div>
-      </AbsoluteFill>
-      <AbsoluteFill style={{alignItems: 'center', paddingTop: 1050, color: '#fff', textAlign: 'center', textShadow: '0 0 8px rgba(8,4,14,0.9), 0 3px 26px rgba(8,4,14,0.95)'}}>
-        <div style={{fontFamily: 'Amiri, serif', fontSize: 160, lineHeight: 1.25, direction: 'rtl', opacity: later(14), translate: `0 ${(1 - later(14)) * 22}px`}}>يتبع…</div>
-        <div style={{fontFamily: 'Montserrat, sans-serif', fontSize: 44, letterSpacing: 2, marginTop: 48, opacity: later(20)}}>To be continued…</div>
-        <div style={{fontFamily: 'Amiri, serif', fontSize: 70, lineHeight: 1.4, marginTop: 26, direction: 'rtl', opacity: later(34)}}>تابعوني للجزء الثاني</div>
-        <div style={{fontFamily: 'Montserrat, sans-serif', fontSize: 38, opacity: later(34)}}>Follow for Part 2</div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -123,6 +146,10 @@ export const Reel: React.FC = () => (
     {(reel.sfx as Sfx[]).map((s, i) => (
       <Effect key={i} sfx={s} />
     ))}
-    <Audio loop src={staticFile('audio/amb.mp3')} volume={1} />
+    {AMBIENCE.map(([src, from, to, volume]) => (
+      <Sequence key={from} from={from} durationInFrames={to - from} layout="none">
+        <Audio loop src={staticFile(src)} volume={(x) => volume * interpolate(x, [0, 12, to - from - 12, to - from], [0, 1, 1, 0], clamp)} />
+      </Sequence>
+    ))}
   </AbsoluteFill>
 );
