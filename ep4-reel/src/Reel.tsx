@@ -9,7 +9,7 @@ const f = (seconds: number) => Math.round(seconds * FPS);
 
 type Line = {ar: string; en: string; start: number; end: number};
 type Insert = {clip: string; at: number; dur: number; y: number; x?: number; zoom?: number};
-type Shot = {rate?: number; punch?: number; face?: number[]; sparkle?: number; inserts?: Insert[]; id: string; clip: string; audio?: string; from: number; dur: number; volume?: number; fx?: string[]; lift?: boolean; lines?: Line[]};
+type Shot = {rate?: number; punch?: number; face?: number[]; sparkle?: number; mirror?: number; inserts?: Insert[]; id: string; clip: string; audio?: string; from: number; dur: number; volume?: number; fx?: string[]; lift?: boolean; lines?: Line[]};
 type Sfx = {src: string; shot: string; at: number; dur: number; trim?: number; volume: number; fade?: number};
 
 let cursor = 0;
@@ -63,7 +63,7 @@ const Clip: React.FC<{shot: Shot & {frames: number}}> = ({shot}) => {
   return (
     <AbsoluteFill style={{translate: `0 ${down}px`}}>
       {/* The top of the sky, mirrored and stretched, fills the strip above the tilted picture. */}
-      {down > 0 ? <OffthreadVideo muted src={src} trimBefore={f(shot.from)} playbackRate={shot.rate ?? 1} style={{position: 'absolute', top: 1, width: '100%', height: '100%', objectFit: 'cover', transformOrigin: 'top', transform: 'scaleY(-6.4)'}} /> : null}
+      {down > 0 ? <OffthreadVideo muted src={src} trimBefore={f(shot.from)} playbackRate={shot.rate ?? 1} style={{position: 'absolute', top: 1, width: '100%', height: '100%', objectFit: 'cover', transformOrigin: 'top', transform: `scaleY(-${shot.mirror ?? 6.4})`}} /> : null}
       <OffthreadVideo
         src={src}
         trimBefore={f(shot.from)}
