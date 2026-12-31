@@ -71,7 +71,7 @@ const Clip: React.FC<{shot: Shot & {frames: number}}> = ({shot}) => {
 
 const Effect: React.FC<{sfx: Sfx}> = ({sfx}) => {
   const n = f(sfx.dur);
-  const fade = f(sfx.fade ?? 0.15);
+  const fade = Math.max(1, f(sfx.fade ?? 0.15));
   return (
     <Sequence from={startOf(sfx.shot) + f(sfx.at)} durationInFrames={n} layout="none">
       <Audio src={staticFile(sfx.src)} trimBefore={f(sfx.trim ?? 0)} volume={(x) => sfx.volume * interpolate(x, [0, fade, n - 6, n], [0, 1, 1, 0], clamp)} />
