@@ -1,5 +1,5 @@
 import {loadFont} from './font';
-import {AbsoluteFill, Audio, Easing, Img, interpolate, OffthreadVideo, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Img, interpolate, OffthreadVideo, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import reel from './reel.json';
 
 loadFont();
@@ -7,7 +7,7 @@ loadFont();
 export const FPS = 30;
 const f = (seconds: number) => Math.round(seconds * FPS);
 
-type Line = {ar: string; en: string; start: number; end: number; top?: boolean; low?: boolean; drop?: boolean};
+type Line = {ar: string; en: string; start: number; end: number};
 type Shot = {id: string; clip: string; audio?: string; from: number; dur: number; volume?: number; fx?: string[]; lines?: Line[]};
 type Sfx = {src: string; shot: string; at: number; dur: number; trim?: number; volume: number; fade?: number};
 
@@ -25,11 +25,11 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const Subtitle: React.FC<{line: Line}> = ({line}) => {
   const frame = useCurrentFrame();
   return (
-    // Bottom 380px and top 220px stay clear of Instagram's own buttons and caption.
-    <AbsoluteFill style={{justifyContent: line.top ? 'flex-start' : 'flex-end', alignItems: 'center', padding: line.top ? '215px 30px 0' : `0 30px ${line.drop ? 130 : line.low ? 275 : 380}px`}}>
+    // One fixed position for every line, clear of Instagram's own caption.
+    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', padding: '0 30px 300px'}}>
       <div
         style={{
-          opacity: line.start > 1 ? 1 : interpolate(frame, [0, 3], [0, 1], clamp),
+          opacity: interpolate(frame, [0, 3], [0, 1], clamp),
           color: '#fff',
           textAlign: 'center',
           textWrap: 'balance',
@@ -53,8 +53,6 @@ const Clip: React.FC<{shot: Shot & {frames: number}}> = ({shot}) => {
   // Shake strength in pixels: a short jolt, a constant scream shake, or a fading rumble.
   const power = fx.includes('shake') ? 13 : fx.includes('hit') ? interpolate(frame, [0, 10], [20, 0], clamp) : fx.includes('rumble') ? interpolate(frame, [0, 40], [16, 0], clamp) : 0;
   const move = (k: string) => (random(`${k}${frame}`) - 0.5) * 2 * power;
-  // The goat shot whips in from the right.
-  const whip = fx.includes('whip') ? interpolate(frame, [0, 6], [100, 0], {...clamp, easing: Easing.out(Easing.back(1.1))}) : 0;
   const volume = (x: number) => 0.8 * (shot.volume ?? 1) * edge(shot.frames)(x);
   const src = staticFile(`clips/clip-${shot.clip}.mp4`);
   return (
@@ -64,7 +62,7 @@ const Clip: React.FC<{shot: Shot & {frames: number}}> = ({shot}) => {
         trimBefore={f(shot.from)}
         muted={Boolean(shot.audio)}
         volume={volume}
-        style={{width: '100%', height: '100%', objectFit: 'cover', transform: `translate(calc(${Math.max(0, whip)}% + ${move('x')}px), ${move('y')}px) scale(${1 + power / 420})`}}
+        style={{width: '100%', height: '100%', objectFit: 'cover', transform: `translate(${move('x')}px, ${move('y')}px) scale(${1 + power / 420})`}}
       />
       {shot.audio ? <Audio src={staticFile(`audio/${shot.audio}.wav`)} trimBefore={f(shot.from)} volume={volume} /> : null}
     </>
@@ -97,30 +95,13 @@ const Outro: React.FC = () => {
   );
 };
 
-const vo = reel.voiceOver;
-
 export const Reel: React.FC = () => (
   <AbsoluteFill style={{background: 'black'}}>
-    {shots.map((shot, i) => {
-      const whip = shot.fx?.includes('whip');
-      const prev = shots[i - 1];
-      return (
-        <Sequence key={shot.id} name={shot.id} from={shot.at} durationInFrames={shot.frames}>
-          {whip ? (
-            <Sequence durationInFrames={7}>
-              <OffthreadVideo src={staticFile(`clips/clip-${prev.clip}.mp4`)} trimBefore={f(prev.from + prev.dur) - 8} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-            </Sequence>
-          ) : null}
-          <AbsoluteFill style={{overflow: 'hidden'}}>
-            <Clip shot={shot} />
-          </AbsoluteFill>
-        </Sequence>
-      );
-    })}
-    {/* The wife keeps talking over the embroidery close-up. */}
-    <Sequence from={startOf(vo.fromShot)} durationInFrames={f(vo.dur)} layout="none">
-      <Audio src={staticFile(`clips/clip-${vo.clip}.mp4`)} trimBefore={f(vo.from)} volume={0.8} />
-    </Sequence>
+    {shots.map((shot) => (
+      <Sequence key={shot.id} name={shot.id} from={shot.at} durationInFrames={shot.frames} style={{overflow: 'hidden'}}>
+        <Clip shot={shot} />
+      </Sequence>
+    ))}
     <Sequence name="Logo" from={OUTRO_AT}>
       <Outro />
     </Sequence>
