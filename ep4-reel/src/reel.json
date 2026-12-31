@@ -175,10 +175,10 @@
   },
   {
    "id": "11b",
-   "clip": "11",
-   "from": 3.45,
-   "dur": 1.55,
-   "volume": 1.1,
+   "clip": "11b",
+   "from": 0,
+   "dur": 2.5,
+   "volume": 0,
    "fx": [
     "rumble"
    ]
@@ -201,6 +201,14 @@
    "dur": 2.4,
    "volume": 0.8,
    "fade": 0.05
+  },
+  {
+   "src": "audio/scream-11.wav",
+   "shot": "11b",
+   "at": 0,
+   "dur": 4.4,
+   "volume": 0.88,
+   "fade": 0.03
   }
  ]
 }
