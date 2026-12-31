@@ -8,7 +8,7 @@ export const FPS = 30;
 const f = (seconds: number) => Math.round(seconds * FPS);
 
 type Line = {ar: string; en: string; start: number; end: number};
-type Shot = {id: string; clip: string; audio?: string; from: number; dur: number; volume?: number; fx?: string[]; lines?: Line[]};
+type Shot = {id: string; clip: string; audio?: string; from: number; dur: number; volume?: number; fx?: string[]; lift?: boolean; lines?: Line[]};
 type Sfx = {src: string; shot: string; at: number; dur: number; trim?: number; volume: number; fade?: number};
 
 let cursor = 0;
@@ -62,7 +62,7 @@ const Clip: React.FC<{shot: Shot & {frames: number}}> = ({shot}) => {
         trimBefore={f(shot.from)}
         muted={Boolean(shot.audio)}
         volume={volume}
-        style={{width: '100%', height: '100%', objectFit: 'cover', transform: `translate(${move('x')}px, ${move('y')}px) scale(${1 + power / 420})`}}
+        style={{width: '100%', height: '100%', objectFit: 'cover', transformOrigin: shot.lift ? 'top' : 'center', transform: shot.lift ? 'translateY(-190px) scale(1.1)' : `translate(${move('x')}px, ${move('y')}px) scale(${1 + power / 420})`}}
       />
       {shot.audio ? <Audio src={staticFile(`audio/${shot.audio}.wav`)} trimBefore={f(shot.from)} volume={volume} /> : null}
     </>
