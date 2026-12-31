@@ -53,13 +53,14 @@ const Subtitle: React.FC<{line: Line}> = ({line}) => {
 
 const edge = (frames: number) => (x: number) => interpolate(x, [0, 2, frames - 2, frames], [0, 1, 1, 0], clamp);
 
+// Lower in the opening, clear of the flag and the fort.
 // Title over the opening view and over the 1980 landing: where and when.
 const Card: React.FC<{year: string}> = ({year}) => {
   const frame = useCurrentFrame();
   const show = (at: number) => interpolate(frame, [at, at + 12], [0, 1], clamp);
   const line = (at: number) => ({opacity: show(at), translate: `0 ${(1 - show(at)) * 20}px`});
   return (
-    <AbsoluteFill style={{alignItems: 'center', paddingTop: 330, color: '#fff', textAlign: 'center', textShadow: '0 2px 6px rgba(20,8,20,0.75), 0 4px 34px rgba(20,8,20,0.85)'}}>
+    <AbsoluteFill style={{alignItems: 'center', paddingTop: year === '2027' ? 850 : 330, color: '#fff', textAlign: 'center', textShadow: '0 2px 6px rgba(20,8,20,0.75), 0 4px 34px rgba(20,8,20,0.85)'}}>
       <div style={{...line(6), fontFamily: 'Montserrat, sans-serif', fontSize: 58, letterSpacing: 12}}>NIZWA, OMAN</div>
       <div style={{...line(12), fontFamily: 'Montserrat, sans-serif', fontSize: 230, lineHeight: 1.08, letterSpacing: 6}}>{year}</div>
       <div style={{...line(18), fontFamily: 'Amiri, serif', fontSize: 92, lineHeight: 1.4, direction: 'rtl'}}>نزوى، عُمان</div>
