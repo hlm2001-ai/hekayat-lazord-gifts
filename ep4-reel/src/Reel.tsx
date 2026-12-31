@@ -8,8 +8,8 @@ export const FPS = 30;
 const f = (seconds: number) => Math.round(seconds * FPS);
 
 type Line = {ar: string; en: string; start: number; end: number};
-type Insert = {clip: string; at: number; dur: number; zoom?: number; origin?: string};
-type Shot = {rate?: number; punch?: number; face?: number[]; marks?: number[]; sparkle?: number; inserts?: Insert[]; id: string; clip: string; audio?: string; from: number; dur: number; volume?: number; fx?: string[]; lift?: boolean; lines?: Line[]};
+type Insert = {clip: string; at: number; dur: number; y: number; x?: number; zoom?: number};
+type Shot = {rate?: number; punch?: number; face?: number[]; sparkle?: number; inserts?: Insert[]; id: string; clip: string; audio?: string; from: number; dur: number; volume?: number; fx?: string[]; lift?: boolean; lines?: Line[]};
 type Sfx = {src: string; shot: string; at: number; dur: number; trim?: number; volume: number; fade?: number};
 
 let cursor = 0;
@@ -59,8 +59,11 @@ const Clip: React.FC<{shot: Shot & {frames: number}}> = ({shot}) => {
   const [a, b] = (shot.face ?? [1e4, 2e4]).map(f);
   const face = interpolate(frame, [a, a + 4, b, b + 4], [0, 1, 1, 0], {...clamp, easing: Easing.inOut(Easing.quad)});
   const src = staticFile(`clips/clip-${shot.clip}.mp4`);
+  const down = tilt(frame, shot);
   return (
-    <>
+    <AbsoluteFill style={{translate: `0 ${down}px`}}>
+      {/* The top of the sky, mirrored and stretched, fills the strip above the tilted picture. */}
+      {down > 0 ? <OffthreadVideo muted src={src} trimBefore={f(shot.from)} playbackRate={shot.rate ?? 1} style={{position: 'absolute', top: 1, width: '100%', height: '100%', objectFit: 'cover', transformOrigin: 'top', transform: 'scaleY(-4.4)'}} /> : null}
       <OffthreadVideo
         src={src}
         trimBefore={f(shot.from)}
@@ -70,18 +73,51 @@ const Clip: React.FC<{shot: Shot & {frames: number}}> = ({shot}) => {
         style={{width: '100%', height: '100%', objectFit: 'cover', transformOrigin: shot.lift ? 'top' : shot.face ? '41% 17%' : shot.punch ? '50% 28%' : 'center', transform: shot.lift ? 'translateY(-190px) scale(1.1)' : `translate(${move('x')}px, ${move('y')}px) scale(${(1 + power / 420) * (shot.punch ?? 1) * (1 + 1.15 * face)})`}}
       />
       {shot.audio ? <Audio src={staticFile(`audio/${shot.audio}.wav`)} trimBefore={f(shot.from)} playbackRate={shot.rate ?? 1} volume={volume} /> : null}
-    </>
+    </AbsoluteFill>
   );
 };
 
-// Fast silent cutaway to an earlier episode, with a small flash on the cut.
-const Cutaway: React.FC<{cut: Insert}> = ({cut}) => {
+// Memories play inside a thought cloud above the speaker's head.
+const PUFFS = [[190, 330, 150], [250, 190, 140], [430, 150, 145], [620, 160, 150], [770, 220, 135], [810, 350, 140], [660, 425, 135], [480, 440, 140], [310, 425, 135], [500, 290, 230], [330, 300, 180], [680, 300, 180]];
+const thinking = (shot: {inserts?: Insert[]}) => {
+  const list = shot.inserts ?? [];
+  return list.length ? [f(list[0].at), f(list[list.length - 1].at + list[list.length - 1].dur)] : [1e6, 2e6];
+};
+// The camera tilts up a little to make room for the cloud.
+const tilt = (frame: number, shot: {inserts?: Insert[]}) => {
+  const [a, b] = thinking(shot);
+  return 430 * interpolate(frame, [a - 7, a + 5, b - 2, b + 10], [0, 1, 1, 0], {...clamp, easing: Easing.inOut(Easing.cubic)});
+};
+const Memory: React.FC<{cuts: Insert[]}> = ({cuts}) => {
   const frame = useCurrentFrame();
-  const z = (cut.zoom ?? 1) * interpolate(frame, [0, f(cut.dur)], [1, 1.07]);
+  const start = f(cuts[0].at);
+  const n = f(cuts[cuts.length - 1].at + cuts[cuts.length - 1].dur) - start;
+  const pop = (wait: number) => interpolate(frame, [wait, wait + 6, wait + 9], [0, 1.05, 1], clamp) * interpolate(frame, [n - 6, n], [1, 0], clamp);
+  const cloud = (grow: number, fill: string) => PUFFS.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r + grow} fill={fill} />);
   return (
-    <AbsoluteFill style={{overflow: 'hidden'}}>
-      <OffthreadVideo muted src={staticFile(`clips/clip-${cut.clip}.mp4`)} style={{width: '100%', height: '100%', objectFit: 'cover', transformOrigin: cut.origin ?? 'center', transform: `scale(${z})`}} />
-      <AbsoluteFill style={{background: '#fff3dc', opacity: interpolate(frame, [0, 4], [0.6, 0], clamp)}} />
+    <AbsoluteFill style={{filter: 'drop-shadow(0 6px 22px rgba(8,4,24,0.55))'}}>
+      {[[655, 742, 17, 0], [705, 690, 27, 2]].map(([x, y, r, wait]) => (
+        <div key={x} style={{position: 'absolute', left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: '50%', background: '#fff8ea', scale: String(pop(wait))}} />
+      ))}
+      <div style={{position: 'absolute', left: 40, top: 62 + 5 * Math.sin(frame / 9), width: 1000, height: 600, transformOrigin: '65% 100%', scale: String(pop(3))}}>
+        <svg viewBox="0 0 1000 600" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+          <defs><clipPath id="cloud">{cloud(0, '#000')}</clipPath></defs>
+          {cloud(13, '#fff8ea')}
+        </svg>
+        <div style={{position: 'absolute', inset: 0, clipPath: 'url(#cloud)'}}>
+          {cuts.map((c, i) => {
+            const at = f(c.at) - start;
+            const len = f(c.at + c.dur) - f(c.at) + (i < cuts.length - 1 ? 4 : 0);
+            const x = c.x ?? 50;
+            return (
+              <Sequence key={c.clip} from={at} durationInFrames={len}>
+                <OffthreadVideo muted src={staticFile(`clips/clip-${c.clip}.mp4`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `50% ${c.y}%`, transformOrigin: `${x}% 50%`, transform: `scale(${(c.zoom ?? 1) * interpolate(frame - at, [0, len], [1, 1.05])})`, opacity: i ? interpolate(frame - at, [0, 4], [0, 1], clamp) : 1}} />
+              </Sequence>
+            );
+          })}
+          <AbsoluteFill style={{background: 'radial-gradient(closest-side, rgba(255,240,205,0) 62%, rgba(255,240,205,0.5))'}} />
+        </div>
+      </div>
     </AbsoluteFill>
   );
 };
@@ -97,20 +133,6 @@ const Sparkles: React.FC = () => {
           <svg key={at} viewBox="-50 -50 100 100" style={{position: 'absolute', left: x - size / 2, top: y - size / 2, width: size, overflow: 'visible', scale: String(k), opacity: k, rotate: `${frame * 2}deg`, filter: 'drop-shadow(0 0 10px #ffe7a8)'}}>
             <path d="M0-50Q5-5 50 0Q5 5 0 50Q-5 5-50 0Q-5-5 0-50Z" fill="#fffaf0" />
           </svg>
-        );
-      })}
-    </AbsoluteFill>
-  );
-};
-
-const Marks: React.FC<{frames: number}> = ({frames}) => {
-  const frame = useCurrentFrame();
-  return (
-    <AbsoluteFill>
-      {[[185, 120, -14, 0], [800, 300, 13, 5]].map(([x, y, tilt, wait]) => {
-        const k = interpolate(frame - wait, [0, 5, 8], [0, 1.2, 1], clamp) * interpolate(frame, [frames - 6, frames], [1, 0], clamp);
-        return (
-          <div key={x} style={{position: 'absolute', left: x - 100, top: y - 20, width: 200, textAlign: 'center', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, fontSize: 210, lineHeight: 1, color: '#ffd35c', WebkitTextStroke: '14px #1a1024', paintOrder: 'stroke fill', scale: String(k), rotate: `${tilt + 5 * Math.sin(frame / 5 + wait)}deg`, filter: 'drop-shadow(0 6px 14px rgba(8,4,14,0.6))'}}>؟</div>
         );
       })}
     </AbsoluteFill>
@@ -150,19 +172,14 @@ export const Reel: React.FC = () => (
         <Clip shot={shot} />
       </Sequence>
     ))}
-    {shots.flatMap((s) => (s.inserts ?? []).map((c) => (
-      <Sequence key={c.clip} name={c.clip} from={s.at + f(c.at)} durationInFrames={f(c.at + c.dur) - f(c.at)}>
-        <Cutaway cut={c} />
+    {shots.filter((s) => s.inserts).map((s) => (
+      <Sequence key={s.id} name="Memory cloud" from={s.at + thinking(s)[0]} durationInFrames={thinking(s)[1] - thinking(s)[0]}>
+        <Memory cuts={s.inserts!} />
       </Sequence>
-    )))}
+    ))}
     {shots.filter((s) => s.sparkle).map((s) => (
       <Sequence key={s.id} name="Sparkles" from={s.at + f(s.sparkle!)} durationInFrames={38}>
         <Sparkles />
-      </Sequence>
-    ))}
-    {shots.filter((s) => s.marks).map((s) => (
-      <Sequence key={s.id} name="Question marks" from={s.at + f(s.marks![0])} durationInFrames={f(s.marks![1] - s.marks![0])}>
-        <Marks frames={f(s.marks![1] - s.marks![0])} />
       </Sequence>
     ))}
     <Sequence name="Logo" from={OUTRO_AT}>
