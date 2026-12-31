@@ -55,12 +55,12 @@ const edge = (frames: number) => (x: number) => interpolate(x, [0, 2, frames - 2
 
 // Lower in the opening, clear of the flag and the fort.
 // Title over the opening view and over the 1980 landing: where and when.
-const Card: React.FC<{year: string}> = ({year}) => {
+const Card: React.FC<{year: string; until: number}> = ({year, until}) => {
   const frame = useCurrentFrame();
   const show = (at: number) => interpolate(frame, [at, at + 12], [0, 1], clamp);
   const line = (at: number) => ({opacity: show(at), translate: `0 ${(1 - show(at)) * 20}px`});
   return (
-    <AbsoluteFill style={{alignItems: 'center', paddingTop: year === '2027' ? 850 : 330, color: '#fff', textAlign: 'center', textShadow: '0 2px 6px rgba(20,8,20,0.75), 0 4px 34px rgba(20,8,20,0.85)'}}>
+    <AbsoluteFill style={{opacity: interpolate(frame, [until - 9, until - 1], [1, 0], clamp), alignItems: 'center', paddingTop: year === '2027' ? 850 : 330, color: '#fff', textAlign: 'center', textShadow: '0 2px 6px rgba(20,8,20,0.75), 0 4px 34px rgba(20,8,20,0.85)'}}>
       <div style={{...line(6), fontFamily: 'Montserrat, sans-serif', fontSize: 58, letterSpacing: 12}}>NIZWA, OMAN</div>
       <div style={{...line(12), fontFamily: 'Montserrat, sans-serif', fontSize: 230, lineHeight: 1.08, letterSpacing: 6}}>{year}</div>
       <div style={{...line(18), fontFamily: 'Amiri, serif', fontSize: 92, lineHeight: 1.4, direction: 'rtl'}}>نزوى، عُمان</div>
@@ -92,7 +92,7 @@ const Clip: React.FC<{shot: Shot & {frames: number}}> = ({shot}) => {
           style={style}
         />
       )}
-      {shot.card ? <Card year={shot.card} /> : null}
+      {shot.card ? <Card year={shot.card} until={shot.card === '1980' ? shot.frames : 9999} /> : null}
       {fx.includes('dawn') ? <AbsoluteFill style={{background: '#fff7df', opacity: interpolate(frame, [0, 16], [1, 0], clamp)}} /> : null}
       {fx.includes('dark') ? <AbsoluteFill style={{background: '#14081e', opacity: interpolate(frame, [shot.frames - 12, shot.frames - 1], [0, 1], clamp)}} /> : null}
       {fx.includes('glow') ? <AbsoluteFill style={{background: '#fff7df', opacity: interpolate(frame, [shot.frames - 14, shot.frames - 1], [0, 1], clamp)}} /> : null}
