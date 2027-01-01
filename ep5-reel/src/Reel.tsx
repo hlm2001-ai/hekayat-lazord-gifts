@@ -23,7 +23,7 @@ const startOf = (id: string) => shots.find((s) => s.id === id)!.at;
 // Present-day Nizwa, the 1980 market, and the present again.
 const AMBIENCE: [string, number, number, number][] = [
   ['audio/amb.mp3', 0, startOf('15'), 1],
-  ['audio/amb80.mp3', startOf('15'), startOf('22r'), 0.8],
+  ['audio/amb80.mp3', startOf('15'), startOf('23a'), 0.8],
   ['audio/amb.mp3', startOf('23a'), TOTAL_FRAMES, 1],
 ];
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
