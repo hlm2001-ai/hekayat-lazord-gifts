@@ -322,7 +322,7 @@
   },
   {
    "id": "16b",
-   "clip": "v16b",
+   "clip": "v16bk",
    "from": 0,
    "dur": 3.25,
    "silent": true,
@@ -416,7 +416,7 @@
   },
   {
    "id": "19a",
-   "clip": "v19a",
+   "clip": "v19ac",
    "from": 0,
    "dur": 4,
    "silent": true,
@@ -561,6 +561,13 @@
      "end": 2.75
     }
    ]
+  },
+  {
+   "id": "R1",
+   "clip": "vR1b",
+   "from": 0,
+   "dur": 1.0833333333333333,
+   "silent": true
   },
   {
    "id": "R2",
@@ -1014,10 +1021,10 @@
   },
   {
    "src": "audio/run.wav",
-   "shot": "R2",
-   "at": -0.1,
-   "dur": 3.7,
-   "trim": 2.4,
+   "shot": "R1",
+   "at": 0,
+   "dur": 4.68,
+   "trim": 1.42,
    "volume": 1,
    "fade": 0.2
   },
