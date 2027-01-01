@@ -11,7 +11,7 @@
   },
   {
    "id": "02",
-   "clip": "v02",
+   "clip": "v02t",
    "from": 0,
    "dur": 4,
    "lines": [
@@ -84,7 +84,7 @@
   },
   {
    "id": "06",
-   "clip": "v06",
+   "clip": "v06t",
    "from": 0,
    "dur": 3.9,
    "lines": [
@@ -114,7 +114,7 @@
   },
   {
    "id": "08",
-   "clip": "v08",
+   "clip": "v08t",
    "from": 0,
    "dur": 4,
    "silent": true,
@@ -129,7 +129,7 @@
   },
   {
    "id": "09",
-   "clip": "v09",
+   "clip": "v09t",
    "from": 0,
    "dur": 3,
    "lines": [
@@ -159,7 +159,7 @@
   },
   {
    "id": "10b",
-   "clip": "v10b",
+   "clip": "v10bt",
    "from": 0,
    "dur": 3.5,
    "silent": true,
@@ -174,7 +174,7 @@
   },
   {
    "id": "11",
-   "clip": "v11",
+   "clip": "v11t",
    "from": 0,
    "dur": 2.9,
    "lines": [
@@ -189,7 +189,7 @@
   },
   {
    "id": "12a",
-   "clip": "v12a",
+   "clip": "v12at",
    "from": 0,
    "dur": 2.5,
    "silent": true,
@@ -219,7 +219,7 @@
   },
   {
    "id": "12c",
-   "clip": "v12c",
+   "clip": "v12ct",
    "from": 0,
    "dur": 1.5,
    "silent": true,
@@ -234,7 +234,7 @@
   },
   {
    "id": "13",
-   "clip": "v13",
+   "clip": "v13t",
    "from": 0,
    "dur": 2.5,
    "silent": true,
@@ -249,7 +249,7 @@
   },
   {
    "id": "13b",
-   "clip": "v13b",
+   "clip": "v13bt",
    "from": 0,
    "dur": 2.5,
    "silent": true,
@@ -264,7 +264,7 @@
   },
   {
    "id": "14",
-   "clip": "v14b",
+   "clip": "v14bt",
    "from": 0,
    "dur": 4,
    "fx": [
@@ -293,21 +293,21 @@
   },
   {
    "id": "15b",
-   "clip": "v15b",
+   "clip": "v15bt",
    "from": 0,
    "dur": 1.5,
    "silent": true
   },
   {
    "id": "15c",
-   "clip": "v15c",
+   "clip": "v15ct",
    "from": 0,
    "dur": 2.2916666666666665,
    "silent": true
   },
   {
    "id": "16a",
-   "clip": "v16a",
+   "clip": "v16at",
    "from": 0,
    "dur": 2.3333333333333335,
    "silent": true,
@@ -437,7 +437,7 @@
   },
   {
    "id": "19b",
-   "clip": "v19bp",
+   "clip": "v19bpt",
    "from": 0,
    "dur": 3,
    "silent": true
@@ -474,7 +474,7 @@
   },
   {
    "id": "20",
-   "clip": "v20p",
+   "clip": "v20pt",
    "from": 0,
    "dur": 3.75,
    "silent": true,
@@ -504,7 +504,7 @@
   },
   {
    "id": "21b",
-   "clip": "v21b",
+   "clip": "v21bt",
    "from": 0,
    "dur": 2.5,
    "silent": true,
@@ -564,7 +564,7 @@
   },
   {
    "id": "R1",
-   "clip": "vR1b",
+   "clip": "vR1bt",
    "from": 0,
    "dur": 1.0833333333333333,
    "silent": true
@@ -581,7 +581,7 @@
   },
   {
    "id": "23a",
-   "clip": "v23a",
+   "clip": "v23at",
    "from": 0,
    "dur": 2.0833333333333335,
    "silent": true,
@@ -599,7 +599,7 @@
   },
   {
    "id": "23b",
-   "clip": "v23b",
+   "clip": "v23bt",
    "from": 0,
    "dur": 2.3333333333333335,
    "silent": true
@@ -627,7 +627,7 @@
   },
   {
    "id": "24a",
-   "clip": "v24a",
+   "clip": "v24at",
    "from": 0,
    "dur": 3,
    "silent": true,
