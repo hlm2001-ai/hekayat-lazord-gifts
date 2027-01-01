@@ -101,8 +101,8 @@ export const Opening: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#fffaf0', overflow: 'hidden'}}>
       {cuts}
-      <Sequence from={LAND} durationInFrames={36}><Cut clip="v15bt" from={0} /></Sequence>
-      <Sequence from={LAND + 36} durationInFrames={52}><Cut clip="v15ct" from={0} /></Sequence>
+      <Sequence from={LAND} durationInFrames={36}><Cut clip="v15bf" from={0} /></Sequence>
+      <Sequence from={LAND + 36} durationInFrames={52}><Cut clip="v15cf" from={0} /></Sequence>
       <Sequence from={WIDE} durationInFrames={92}>
         <Cut clip="v15" from={0} />
         <Year />
