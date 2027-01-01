@@ -489,16 +489,16 @@
   },
   {
    "id": "21a",
-   "clip": "v21a2",
-   "from": 0.5833333333333334,
-   "dur": 2.0833333333333335,
+   "clip": "v21ap",
+   "from": 0,
+   "dur": 3.2083333333333335,
    "silent": true,
    "lines": [
     {
      "ar": "وش هذي؟",
      "en": "What is this?",
-     "start": 0.1,
-     "end": 2.0
+     "start": 0.02,
+     "end": 2.5
     }
    ]
   },
@@ -953,8 +953,8 @@
    "src": "audio/m21.wav",
    "shot": "21a",
    "at": 0,
-   "dur": 2.0,
-   "trim": 0.75,
+   "dur": 2.16,
+   "trim": 0.79,
    "volume": 1,
    "fade": 0.01
   },
