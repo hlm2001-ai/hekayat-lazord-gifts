@@ -519,7 +519,7 @@
   },
   {
    "id": "22a",
-   "clip": "v22c2",
+   "clip": "v22lip",
    "from": 0,
    "dur": 2.1666666666666665,
    "silent": true,
@@ -549,7 +549,7 @@
   },
   {
    "id": "22c",
-   "clip": "v22c2",
+   "clip": "v22lip",
    "from": 2.1666666666666665,
    "dur": 0.875,
    "silent": true,
@@ -564,7 +564,7 @@
   },
   {
    "id": "R1",
-   "clip": "vR1bt",
+   "clip": "vR1lip",
    "from": 0,
    "dur": 1.0833333333333333,
    "silent": true
