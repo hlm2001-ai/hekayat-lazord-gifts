@@ -25,32 +25,31 @@ const Sparks: React.FC<{t: number; count?: number; power?: number}> = ({t, count
   </AbsoluteFill>
 );
 
-// 30 fps, starts on the exact frame after the last scream.
+// 30 fps, starts on the exact frame after the last scream. Same lettering as the "NIZWA, OMAN 2027" card.
 export const END_FRAMES = 210;
+const SHADOW = '0 2px 6px rgba(20,8,20,0.75), 0 4px 34px rgba(20,8,20,0.85)';
 export const Cliffhanger: React.FC = () => {
   const frame = useCurrentFrame();
-  const t = frame / 30;
-  const io = (a: number, b: number) => interpolate(frame, [a, a + 12, b - 9, b], [0, 1, 1, 0], clamp);
-  const up = (a: number) => `0 ${interpolate(frame, [a, a + 16], [24, 0], {...clamp, easing: Easing.out(Easing.cubic)})}px`;
-  const mid = {position: 'absolute', left: 60, right: 60, textAlign: 'center'} as const;
+  const show = (a: number) => interpolate(frame, [a, a + 15], [0, 1], clamp);
+  const line = (a: number) => ({opacity: show(a), translate: `0 ${(1 - show(a)) * 20}px`});
+  const block = (b: number) => ({position: 'absolute', left: 50, right: 50, textAlign: 'center', color: '#fff', textShadow: SHADOW, opacity: interpolate(frame, [b - 9, b], [1, 0], clamp)}) as const;
   return (
-    <AbsoluteFill style={{background: '#08040f', overflow: 'hidden'}}>
-      <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 46%, rgba(104,52,160,0.42), rgba(40,16,70,0.25) 34%, transparent 62%)', opacity: interpolate(frame, [12, 50, 196, 209], [0, 1, 1, 0], clamp)}} />
-      <Sparks t={t} power={interpolate(frame, [14, 40, 194, 208], [0, 1, 1, 0], clamp)} />
-      <div style={{...mid, top: 650, opacity: io(18, 78), translate: up(18)}}>
-        <div style={{...ar, ...foil, fontSize: 250, lineHeight: 1.45, fontWeight: 700}}>يتبع…</div>
-        <div style={{...en, fontSize: 50, letterSpacing: 9, marginTop: 20}}>TO BE CONTINUED…</div>
+    <AbsoluteFill style={{background: '#06121c', overflow: 'hidden'}}>
+      <AbsoluteFill style={{opacity: interpolate(frame, [7, 30, 196, 209], [0, 0.74, 0.74, 0], clamp)}}>
+        <OffthreadVideo muted src={staticFile('clips/portal-plate.mp4')} style={{width: '100%', height: '100%'}} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 42% at 50% 48%, rgba(6,22,34,0.4), transparent)', opacity: show(14)}} />
+      <div style={{...block(80), top: 640}}>
+        <div style={{...line(18), fontFamily: 'Amiri, serif', direction: 'rtl', fontSize: 230, lineHeight: 1.5}}>يتبع…</div>
+        <div style={{...line(25), fontFamily: 'Montserrat, sans-serif', fontSize: 58, letterSpacing: 9, marginTop: 44}}>TO BE CONTINUED…</div>
       </div>
-      <div style={{...mid, top: 560, opacity: io(82, 206), translate: up(82)}}>
-        <div style={{...ar, ...foil, fontSize: 132, lineHeight: 1.5, fontWeight: 700}}>وين تتوقعوا وصلوا؟</div>
-        <div style={{...en, fontSize: 42, marginTop: 8}}>Where do you think they ended up?</div>
+      <div style={{...block(208), top: 560}}>
+        <div style={{...line(82), fontFamily: 'Amiri, serif', direction: 'rtl', fontSize: 138, lineHeight: 1.5}}>وين تتوقعوا وصلوا؟</div>
+        <div style={{...line(89), fontFamily: 'Montserrat, sans-serif', fontSize: 46}}>Where do you think they ended up?</div>
+        <div style={{...line(122), fontFamily: 'Amiri, serif', direction: 'rtl', fontSize: 84, lineHeight: 1.5, marginTop: 90}}>تابعونا عشان تعرفوا<br />وش بيصير في الجزء الثاني!</div>
+        <div style={{...line(129), fontFamily: 'Montserrat, sans-serif', fontSize: 46, letterSpacing: 4, marginTop: 16}}>Follow for Part 02!</div>
       </div>
-      <div style={{...mid, top: 960, opacity: io(122, 206), translate: up(122)}}>
-        <div style={{width: 150, height: 2, margin: '0 auto 44px', background: 'rgba(246,205,118,0.75)'}} />
-        <div style={{...ar, fontSize: 74, lineHeight: 1.55, textWrap: 'balance'}}>تابعونا عشان تعرفوا وش بيصير في الجزء الثاني!</div>
-        <div style={{...en, fontSize: 42, fontWeight: 600, marginTop: 20, color: '#f6d78f'}}>Follow for Part 02!</div>
-      </div>
-      {/* The flash itself, then black. */}
+      {/* The flash itself, then dark. */}
       <AbsoluteFill style={{background: '#fffaf0', opacity: interpolate(frame, [0, 2, 9], [1, 1, 0], clamp)}} />
     </AbsoluteFill>
   );
